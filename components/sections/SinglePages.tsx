@@ -416,7 +416,7 @@ export function ChristmasPage() {
         icon={<LaptopIcon className="w-16 h-16" />}
         title="Stream from anywhere."
         body={<p>Life.Church Online services run December 22 at 7:00pm CST through December 26 at 3:15pm CST. Invite your family and friends to attend with you!</p>}
-        ctas={[{ label: "Life.Church Online", href: "https://live.life.church" }]}
+        ctas={[{ label: "Life.Church Online", href: "/#online" }]}
       />
       <IconBand
         bg="white"

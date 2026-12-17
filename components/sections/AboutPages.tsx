@@ -166,7 +166,7 @@ export function WhatToExpect() {
           "Timely messages from Senior Pastor Craig Groeschel or a Life.Church pastor",
           "High-energy worship music",
         ])}
-        ctas={[{ label: "Attend Online", href: "https://live.life.church" }]}
+        ctas={[{ label: "Attend Online", href: "/#online" }]}
       />
 
       <CardGrid

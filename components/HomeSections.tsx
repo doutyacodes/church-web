@@ -134,9 +134,7 @@ export function HomeSections() {
           </p>
 
           <a
-            href="https://live.life.church"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#attend-online"
             onClick={(e) =>
               handleActionClick(
                 e,
@@ -259,9 +257,15 @@ export function HomeSections() {
             </a>
 
             <a
-              href="https://live.life.church"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#online"
+              onClick={(e) =>
+                handleActionClick(
+                  e,
+                  "Attend Life.Church Online",
+                  "Scrolling to Life.Church Online section.",
+                  "online"
+                )
+              }
               className="lc-btn-secondary-dark inline-flex items-center justify-center gap-2 text-[16px] min-h-[40px] px-8 py-[10px] w-full sm:w-auto"
             >
               <span>Attend Life.Church Online</span>

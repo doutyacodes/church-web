@@ -23,7 +23,7 @@ export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
   {
     id: "attend-online",
     label: "Attend Online",
-    href: "https://live.life.church",
+    href: "#online",
     description:
       "Check out a Life.Church message—live with our Church Online community.",
     isLive: true,
