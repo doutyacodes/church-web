@@ -22,11 +22,13 @@ export function HomeSections() {
     detail: string,
     scrollTargetId?: string
   ) => {
+    const href = e.currentTarget.getAttribute("href") ?? "";
+    if (!href.startsWith("#")) return;
     e.preventDefault();
     if (scrollTargetId) {
       const target = document.getElementById(scrollTargetId);
       if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
+        target.scrollIntoView({ behavior: "auto" });
         return;
       }
     }
@@ -48,7 +50,8 @@ export function HomeSections() {
           aria-hidden="true"
           fill
           sizes="100vw"
-          className="object-cover object-bottom pointer-events-none select-none opacity-60"
+          unoptimized
+        className="object-cover object-bottom pointer-events-none select-none opacity-90"
         />
         {/* Crimson diagonal fold highlight matching Christmas banner */}
         <div
@@ -56,7 +59,7 @@ export function HomeSections() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(125deg, rgba(124, 14, 24, 0.86) 0%, rgba(182, 22, 34, 0.66) 48%, rgba(76, 8, 14, 0.90) 100%)",
+              "linear-gradient(125deg, rgba(124, 14, 24, 0.55) 0%, rgba(182, 22, 34, 0.35) 48%, rgba(76, 8, 14, 0.60) 100%)",
           }}
         />
 
@@ -72,7 +75,7 @@ export function HomeSections() {
                 at Life.Church.
               </p>
               <a
-                href="#christmas-services"
+                href="/christmas"
                 onClick={(e) =>
                   handleActionClick(
                     e,
@@ -108,7 +111,7 @@ export function HomeSections() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.72) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.62) 100%)",
           }}
         />
 
@@ -131,7 +134,9 @@ export function HomeSections() {
           </p>
 
           <a
-            href="#attend-online"
+            href="https://live.life.church"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={(e) =>
               handleActionClick(
                 e,
@@ -167,7 +172,7 @@ export function HomeSections() {
         </div>
 
         <div className="lc-container">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
             {NEXT_STEP_CARDS.map((card) => (
               <a
                 key={card.id}
@@ -177,7 +182,7 @@ export function HomeSections() {
                     e,
                     card.title,
                     "Interactive next-step forms will be wired in the next phase.",
-                    card.id === "new" ? "newtolc" : undefined
+                    undefined
                   )
                 }
                 className="lc-action-card flex items-center p-3 min-h-[124px] text-left group"
@@ -220,11 +225,12 @@ export function HomeSections() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.72) 100%)",
+              "linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.10) 100%)",
           }}
         />
 
-        <div className="relative z-10 max-w-[632px] mx-auto px-4 py-14 sm:py-20 text-center text-white">
+        <div className="relative z-10 lc-container py-14 sm:py-20 text-white">
+         <div className="max-w-[520px] mx-auto sm:mx-0 text-center sm:text-left">
           <h2
             id="new-here-heading"
             className="text-[24px] sm:text-[32px] font-bold leading-[1.2] mb-4"
@@ -237,9 +243,9 @@ export function HomeSections() {
             with others. Wherever you are in life, you’re welcome here.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4">
             <a
-              href="#who-we-are"
+              href="/who-we-are"
               onClick={(e) =>
                 handleActionClick(
                   e,
@@ -253,21 +259,16 @@ export function HomeSections() {
             </a>
 
             <a
-              href="#online"
-              onClick={(e) =>
-                handleActionClick(
-                  e,
-                  "Attend Life.Church Online",
-                  "Scrolling to Life.Church Online section.",
-                  "online"
-                )
-              }
+              href="https://live.life.church"
+              target="_blank"
+              rel="noopener noreferrer"
               className="lc-btn-secondary-dark inline-flex items-center justify-center gap-2 text-[16px] min-h-[40px] px-8 py-[10px] w-full sm:w-auto"
             >
               <span>Attend Life.Church Online</span>
               <ExternalLinkSvg className="w-4 h-4 shrink-0" />
             </a>
           </div>
+         </div>
         </div>
       </section>
 
@@ -287,7 +288,9 @@ export function HomeSections() {
               Network.
             </p>
             <a
-              href="#open-network"
+              href="https://open.life.church"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={(e) =>
                 handleActionClick(
                   e,

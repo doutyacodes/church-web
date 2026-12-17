@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={figtree.variable}>
+    <html lang="en" className={figtree.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-white text-[#404041]">
         <PreviewToastProvider>{children}</PreviewToastProvider>
       </body>

@@ -37,7 +37,8 @@ export function HeroSection() {
         fill
         sizes="100vw"
         priority
-        className="object-cover object-center pointer-events-none select-none opacity-65"
+        unoptimized
+        className="object-cover object-center pointer-events-none select-none opacity-80"
       />
       {/* Deep burgundy gradient overlay matching life.church velvet depth */}
       <div
@@ -45,7 +46,7 @@ export function HeroSection() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(125deg, rgba(44, 8, 14, 0.86) 0%, rgba(74, 14, 24, 0.72) 55%, rgba(28, 4, 9, 0.90) 100%)",
+            "linear-gradient(125deg, rgba(50, 8, 15, 0.62) 0%, rgba(90, 14, 26, 0.45) 55%, rgba(34, 5, 10, 0.68) 100%)",
         }}
       />
 
@@ -53,7 +54,7 @@ export function HeroSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-9 items-center">
           {/* Right on desktop / Top on mobile (.reversed) */}
           <div className="order-1 sm:order-2 w-full">
-            <div className="aspect-square w-full max-w-[584px] mx-auto rounded-[16px] overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+            <div className="aspect-square w-full max-w-[584px] mx-auto rounded-[16px] overflow-hidden">
               <Image
                 src="/images/hero-christmas.jpg"
                 alt="Two smiling children in festive red sweaters sitting in front of a lit Christmas tree"
@@ -98,7 +99,7 @@ export function HeroSection() {
                       e.preventDefault();
                       document
                         .getElementById("online")
-                        ?.scrollIntoView({ behavior: "smooth" });
+                        ?.scrollIntoView({ behavior: "auto" });
                     }}
                     className="font-bold underline hover:text-white/85 transition-colors"
                   >

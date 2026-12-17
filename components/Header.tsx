@@ -51,14 +51,14 @@ export function Header() {
     item: NavLinkItem
   ) => {
     setMenuOpen(false);
-    if (item.href.startsWith("/")) {
+    if (item.href.startsWith("/") || item.href.startsWith("http")) {
       return;
     }
     const targetId = item.href.replace("#", "");
     const targetEl = document.getElementById(targetId);
     if (targetEl) {
       e.preventDefault();
-      targetEl.scrollIntoView({ behavior: "smooth" });
+      targetEl.scrollIntoView({ behavior: "auto" });
       return;
     }
     e.preventDefault();
@@ -88,17 +88,23 @@ export function Header() {
             <ul className="hidden lg:flex items-center list-none m-0 p-0">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const isCurrent =
-                  item.href.startsWith("/") && pathname === item.href;
+                  item.href.startsWith("/") &&
+                  (pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href + "/")));
                 return (
                   <li key={item.id} className="mr-4 last:mr-0 relative shrink-0">
                     <Link
                       href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       aria-current={isCurrent ? "page" : undefined}
                       onClick={(e) => handleNavClick(e, item)}
                       className={`inline-block text-[14px] font-semibold uppercase leading-6 transition-colors whitespace-nowrap ${
                         isCurrent
                           ? "text-[#404041] border-b-2 border-[#009ecc]"
-                          : "text-[#9f9fa0] hover:text-[#0ea9d6]"
+                          : menuOpen
+                            ? "text-[#444444] hover:text-[#0ea9d6]"
+                            : "text-[#9f9fa0] hover:text-[#0ea9d6]"
                       }`}
                     >
                       {item.label}
@@ -174,31 +180,40 @@ export function Header() {
       </div>
 
       {/* Expandable Full-Width MENU Drawer */}
-      {menuOpen && (
-        <section
+      <section
           id="lc-menu-modal"
           aria-label="Site navigation menu"
-          className="menu-drawer-animate absolute left-0 right-0 top-[81px] z-[9999] bg-white/[0.99] backdrop-blur-md shadow-[0px_6px_9px_rgba(0,0,0,0.1)] border-t border-[#ececec] max-h-[calc(100dvh-81px)] overflow-y-auto"
+          inert={!menuOpen}
+          aria-hidden={!menuOpen}
+          className={`absolute left-0 right-0 top-full z-[9999] bg-white/[0.97] shadow-[0px_6px_9px_rgba(0,0,0,0.1)] max-h-[calc(100dvh-81px)] overflow-y-auto overscroll-contain transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
+            menuOpen
+              ? "opacity-100 translate-y-0 visible"
+              : "opacity-0 -translate-y-1.5 invisible pointer-events-none"
+          }`}
         >
-          <div className="max-w-[1000px] mx-auto px-0 sm:px-4 py-2 sm:py-8">
+          <div className="max-w-[1000px] mx-auto px-0 py-2 sm:py-0">
             {/* Mobile/Tablet Primary Links (<1024px) */}
             <div className="lg:hidden mb-4">
               <ul className="list-none m-0 p-0">
                 {PRIMARY_NAV_ITEMS.map((item) => {
                   const isCurrent =
-                    item.href.startsWith("/") && pathname === item.href;
+                    item.href.startsWith("/") &&
+                  (pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href + "/")));
                   return (
                     <li key={item.id} className="border-b border-[#dddddd]">
                       <Link
                         href={item.href}
-                        aria-current={isCurrent ? "page" : undefined}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+ rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+ aria-current={isCurrent ? "page" : undefined}
                         onClick={(e) => handleNavClick(e, item)}
                         className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 hover:bg-[#e7faff] transition-colors group"
                       >
-                        <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-semibold text-[#009ecc] group-hover:text-[#008bb2]">
+                        <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-bold text-[#009ecc] leading-[25.6px] group-hover:text-[#008bb2]">
                           {item.label}
                         </span>
-                        <span className="sm:w-[74%] text-[15px] text-[#444444] leading-[1.45] mt-1 sm:mt-0">
+                        <span className="sm:w-[74%] text-[16px] font-light text-[#444444] leading-[25.6px] mt-1 sm:mt-0">
                           {item.description}
                         </span>
                       </Link>
@@ -209,8 +224,8 @@ export function Header() {
             </div>
 
             {/* Block 1: Ways to Connect */}
-            <div className="pb-4 sm:pb-6">
-              <h2 className="text-[22px] sm:text-[24px] font-bold text-black px-4 mb-2 sm:mb-3">
+            <div className="pb-4 sm:py-4 sm:mb-8 sm:border-b sm:border-[#ddd]">
+              <h2 className="text-[22px] sm:text-[24px] font-bold leading-[1.6] text-black px-4 mb-2">
                 Ways to Connect
               </h2>
               <ul className="list-none m-0 p-0">
@@ -221,13 +236,15 @@ export function Header() {
                   >
                     <a
                       href={item.href}
-                      onClick={(e) => handleNavClick(e, item)}
-                      className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 sm:py-[0.78rem] hover:bg-[#e7faff] sm:rounded transition-colors group"
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+ rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+ onClick={(e) => handleNavClick(e, item)}
+                      className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 sm:py-[12.8px] hover:bg-[#e7faff] sm:rounded transition-colors group"
                     >
-                      <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-semibold text-[#009ecc] group-hover:text-[#008bb2]">
+                      <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-bold text-[#009ecc] leading-[25.6px] group-hover:text-[#008bb2]">
                         {item.label}
                       </span>
-                      <span className="sm:w-[74%] text-[15px] text-[#444444] leading-[1.45] mt-1 sm:mt-0">
+                      <span className="sm:w-[74%] text-[16px] font-light text-[#444444] leading-[25.6px] mt-1 sm:mt-0">
                         {item.description}
                       </span>
                     </a>
@@ -236,12 +253,9 @@ export function Header() {
               </ul>
             </div>
 
-            {/* Divider */}
-            <div className="hidden sm:block border-t border-[#dddddd] mx-4 my-4" />
-
             {/* Block 2: About Us */}
-            <div className="pt-2 pb-6 sm:pt-4 sm:pb-2">
-              <h2 className="text-[22px] sm:text-[24px] font-bold text-black px-4 mb-2 sm:mb-3">
+            <div className="pt-2 pb-6 sm:py-4 sm:mb-8">
+              <h2 className="text-[22px] sm:text-[24px] font-bold leading-[1.6] text-black px-4 mb-2">
                 About Us
               </h2>
               <ul className="list-none m-0 p-0">
@@ -252,13 +266,15 @@ export function Header() {
                   >
                     <a
                       href={item.href}
-                      onClick={(e) => handleNavClick(e, item)}
-                      className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 sm:py-[0.78rem] hover:bg-[#e7faff] sm:rounded transition-colors group"
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+ rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+ onClick={(e) => handleNavClick(e, item)}
+                      className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 sm:py-[12.8px] hover:bg-[#e7faff] sm:rounded transition-colors group"
                     >
-                      <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-semibold text-[#009ecc] group-hover:text-[#008bb2]">
+                      <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-bold text-[#009ecc] leading-[25.6px] group-hover:text-[#008bb2]">
                         {item.label}
                       </span>
-                      <span className="sm:w-[74%] text-[15px] text-[#444444] leading-[1.45] mt-1 sm:mt-0">
+                      <span className="sm:w-[74%] text-[16px] font-light text-[#444444] leading-[25.6px] mt-1 sm:mt-0">
                         {item.description}
                       </span>
                     </a>
@@ -268,7 +284,6 @@ export function Header() {
             </div>
           </div>
         </section>
-      )}
     </header>
   );
 }

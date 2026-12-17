@@ -13,12 +13,13 @@ import { usePreviewToast } from "./PreviewToastContext";
 const SOCIAL_PLATFORMS: {
   id: "facebook" | "instagram" | "tiktok" | "youtube" | "linkedin";
   label: string;
+  href: string;
 }[] = [
-  { id: "facebook", label: "Facebook" },
-  { id: "instagram", label: "Instagram" },
-  { id: "tiktok", label: "TikTok" },
-  { id: "youtube", label: "YouTube" },
-  { id: "linkedin", label: "LinkedIn" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/life.church" },
+  { id: "instagram", label: "Instagram", href: "https://instagram.com/life.church" },
+  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@lifechurch" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/user/LifeChurchtv" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/lifechurch/" },
 ];
 
 export function Footer() {
@@ -29,14 +30,14 @@ export function Footer() {
     label: string,
     href: string
   ) => {
-    if (href.startsWith("/")) {
+    if (href.startsWith("/") || href.startsWith("http")) {
       return;
     }
     const id = href.replace("#", "");
     const target = document.getElementById(id);
     if (target) {
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth" });
+      target.scrollIntoView({ behavior: "auto" });
       return;
     }
     e.preventDefault();
@@ -44,7 +45,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-white w-full text-[#404041]">
+    <footer className="bg-white w-full text-[#404041] border-t border-[#ececec]">
       <div className="lc-container py-8">
         {/* Top Two-Column Wrapper on Desktop, Centered Stack on Mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-center lg:text-left items-start">
@@ -102,6 +103,8 @@ export function Footer() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   onClick={(e) => handleLinkClick(e, link.label, link.href)}
                   className="text-[14px] font-normal text-[#1ba9d5] hover:underline whitespace-nowrap"
                 >
@@ -114,11 +117,10 @@ export function Footer() {
               {SOCIAL_PLATFORMS.map((social) => (
                 <a
                   key={social.id}
-                  href={`#${social.id}`}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`Life.Church on ${social.label}`}
-                  onClick={(e) =>
-                    handleLinkClick(e, social.label, `#${social.id}`)
-                  }
                 >
                   <SocialCircleIcon platform={social.id} />
                 </a>
@@ -128,7 +130,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Centered Related Content Row */}
-        <div className="mt-6 lg:mt-4 pb-2 text-center text-[14px] leading-[1.5] tracking-[-0.13px]">
+        <div className="mt-6 pt-5 border-t border-[#ececec] pb-2 text-center text-[14px] leading-[1.5] tracking-[-0.13px]">
           <span className="text-[#404041] mr-3 inline-block">
             Related Content:
           </span>
@@ -137,6 +139,8 @@ export function Footer() {
               <a
                 key={item.label}
                 href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 onClick={(e) => handleLinkClick(e, item.label, item.href)}
                 className="text-[#1ba9d5] hover:underline"
               >

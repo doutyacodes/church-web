@@ -23,7 +23,7 @@ export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
   {
     id: "attend-online",
     label: "Attend Online",
-    href: "#online",
+    href: "https://live.life.church",
     description:
       "Check out a Life.Church message—live with our Church Online community.",
     isLive: true,
@@ -44,21 +44,21 @@ export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
   {
     id: "give",
     label: "Give",
-    href: "#give",
+    href: "/giving",
     description:
       "Taking action on your generosity is simple. Find out how to give at Life.Church.",
   },
   {
     id: "who-we-are",
     label: "Who We Are",
-    href: "#newtolc",
+    href: "/who-we-are",
     description:
       "Find out how we want to make a lasting difference in your life, our community, and the world.",
   },
   {
     id: "worship",
     label: "Worship",
-    href: "#worship",
+    href: "/worship",
     description:
       "Discover original Life.Church Worship music and connect with our team.",
   },
@@ -68,63 +68,63 @@ export const WAYS_TO_CONNECT_ITEMS: NavLinkItem[] = [
   {
     id: "kids",
     label: "Kids",
-    href: "#kids",
+    href: "/kids",
     description:
       "Check out everything happening in LifeKids, our ministry for kids ages birth-6th grade.",
   },
   {
     id: "youth",
     label: "Youth",
-    href: "#youth",
+    href: "/switch",
     description:
       "See how you can get involved in Switch, our student ministry for 6th-12th graders.",
   },
   {
     id: "lifegroups",
     label: "LifeGroups",
-    href: "#next-step",
+    href: "/lifegroups",
     description:
       "Find out how you can grow, laugh, and serve with other believers through a LifeGroup.",
   },
   {
     id: "missions",
     label: "Missions",
-    href: "#missions",
+    href: "/missions",
     description:
       "Show God’s love in your city and around the world through Global and Local Mission Partners.",
   },
   {
     id: "you-said-yes",
     label: "You Said Yes",
-    href: "#yes",
+    href: "/yes",
     description:
       "If you recently said yes to following Jesus, we have free resources just for you.",
   },
   {
     id: "start-serving",
     label: "Start Serving",
-    href: "#serving",
+    href: "/serving",
     description:
       "God can use your gifts and skills to make a difference in the lives of others at Life.Church.",
   },
   {
     id: "grow-your-faith",
     label: "Grow Your Faith",
-    href: "#tools",
+    href: "/tools",
     description:
       "Find tools, content, and guided journeys for going deeper in discipleship as you follow Jesus.",
   },
   {
     id: "careers",
     label: "Careers",
-    href: "#careers",
+    href: "/careers",
     description:
       "Find out what it’s like to work at Life.Church and explore all of our open roles.",
   },
   {
     id: "shop",
     label: "Shop",
-    href: "#shop",
+    href: "https://shop.life.church",
     description:
       "Share some good news with Life.Church apparel. Find your favorites at our online store.",
     external: true,
@@ -135,28 +135,28 @@ export const ABOUT_US_ITEMS: NavLinkItem[] = [
   {
     id: "our-beliefs",
     label: "Our Beliefs",
-    href: "#our-beliefs",
+    href: "/who-we-are/our-beliefs",
     description:
       "Learn more about what we believe as fully devoted followers of Christ.",
   },
   {
     id: "what-to-expect",
     label: "What to Expect",
-    href: "#what-to-expect",
+    href: "/who-we-are/what-to-expect",
     description:
       "Visiting for the first time? We want you to know what you’ll find at Life.Church.",
   },
   {
     id: "for-churches",
     label: "For Churches",
-    href: "#open",
+    href: "/churches",
     description:
       "Find free tools and resources created by Life.Church for churches around the world.",
   },
   {
     id: "contact-us",
     label: "Contact Us",
-    href: "#contact",
+    href: "/contact",
     description:
       "We love to hear from the great people who visit and attend Life.Church.",
   },
@@ -270,51 +270,51 @@ export const NEXT_STEP_CARDS: NextStepCardItem[] = [
     id: "prayer",
     title: "Ask for Prayer",
     description: "We’d love to pray with you.",
-    href: "#prayer",
+    href: "/prayer",
   },
   {
     id: "lifegroup",
     title: "Join a LifeGroup",
     description: "Find the people you can grow, laugh, and pray with.",
-    href: "#lifegroups",
+    href: "/lifegroups",
   },
   {
     id: "new",
     title: "New to Life.Church?",
     description: "Tell us about yourself!",
-    href: "#newtolc",
+    href: "/new",
   },
 ];
 
 export const FOOTER_NAV_LINKS = [
   { label: "Watch", href: "/media" },
   { label: "Locations", href: "/locations" },
-  { label: "Give", href: "#give" },
-  { label: "Tools", href: "#tools" },
-  { label: "For Churches", href: "/#open" },
-  { label: "Careers", href: "#careers" },
-  { label: "Shop", href: "#shop" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Give", href: "/giving" },
+  { label: "Tools", href: "/tools" },
+  { label: "For Churches", href: "/churches" },
+  { label: "Careers", href: "/careers" },
+  { label: "Shop", href: "https://shop.life.church" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const FOOTER_LEGAL_LINKS = [
-  { label: "Privacy Policy", href: "#privacy" },
-  { label: "Terms of Use", href: "#terms" },
-  { label: "Vulnerability Disclosure Program", href: "#vulnerability" },
-  { label: "Cookie Preferences", href: "#cookies" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Use", href: "/terms" },
+  { label: "Vulnerability Disclosure Program", href: "/vulnerability-disclosure-program" },
+  { label: "Cookie Preferences", href: "/cookies" },
 ];
 
 export const RELATED_CONTENT_LINKS = [
   {
     label: "What Is Prayer? Plus the Best Example Prayers",
-    href: "#related-prayer",
+    href: "https://finds.life.church/prayers-for-strength/",
   },
   {
     label: "How to Study the Bible",
-    href: "#related-study-bible",
+    href: "https://finds.life.church/beginners-guide-to-studying-the-bible/",
   },
   {
     label: "David and Goliath Bible Story Explained",
-    href: "#related-david-goliath",
+    href: "https://finds.life.church/david-and-goliath-bible-story-explained/",
   },
 ];

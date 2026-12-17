@@ -149,12 +149,14 @@ function MediaCard({
   onSelect,
   index,
   total,
+  eager,
 }: {
   item: MediaCardItem;
   shape: "landscape" | "square";
   onSelect: (item: MediaCardItem) => void;
   index: number;
   total: number;
+  eager?: boolean;
 }) {
   const sizeClass =
     shape === "square"
@@ -185,7 +187,7 @@ function MediaCard({
               ? "(max-width: 640px) 132px, 200px"
               : "(max-width: 640px) 267px, 381px"
           }
-          loading="lazy"
+          loading={eager && index < 4 ? "eager" : "lazy"}
           className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
         />
         <div
@@ -253,9 +255,11 @@ function MediaCard({
 export function MediaCarouselSection({
   section,
   filteredItems,
+  eager = false,
 }: {
   section: MediaSectionData;
   filteredItems?: MediaCardItem[];
+  eager?: boolean;
 }) {
   const items = filteredItems ?? section.items;
   const trackRef = useRef<HTMLDivElement>(null);
@@ -424,6 +428,7 @@ export function MediaCarouselSection({
             onSelect={handleCardSelect}
             index={idx}
             total={items.length}
+            eager={eager}
           />
         ))}
       </div>

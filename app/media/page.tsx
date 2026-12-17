@@ -128,8 +128,12 @@ export default function MediaPage() {
 
         {/* 10 Media Category Carousels */}
         {filteredSections.length > 0 ? (
-          filteredSections.map((section) => (
-            <MediaCarouselSection key={section.id} section={section} />
+          filteredSections.map((section, sectionIdx) => (
+            <MediaCarouselSection
+              key={section.id}
+              section={section}
+              eager={sectionIdx === 0}
+            />
           ))
         ) : (
           <section className="py-16 text-center px-4">

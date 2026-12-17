@@ -44,6 +44,7 @@ export default function LocationsMap({
   const mapRef = useRef<L.Map | null>(null);
   const clusterGroupRef = useRef<L.MarkerClusterGroup | null>(null);
   const markersByIdRef = useRef<Map<string, L.Marker>>(new Map());
+  const prevSelectedRef = useRef<string | null>(null);
   const { notify } = usePreviewToast();
   const notifyRef = useRef(notify);
   const onSelectCampusRef = useRef(onSelectCampus);
@@ -149,7 +150,7 @@ export default function LocationsMap({
 
     campusesToRender.forEach(({ campus }) => {
       const showLetter = Boolean(activeStateObj);
-      const isSelected = campus.id === selectedCampusId;
+      const isSelected = campus.id === prevSelectedRef.current;
       const marker = L.marker([campus.lat, campus.lng], {
         icon: createPinIcon(showLetter ? campus.letter : undefined, isSelected),
         title: `Life.Church ${campus.name}`,
@@ -169,7 +170,28 @@ export default function LocationsMap({
       markersByIdRef.current.set(campus.id, marker);
       clusterGroup.addLayer(marker);
     });
-  }, [selectedStateName, selectedCampusId]);
+  }, [selectedStateName]);
+
+  // Restyle only the previously/newly selected pins (no full rebuild => no flicker)
+  useEffect(() => {
+    const markers = markersByIdRef.current;
+    const activeStateObj = selectedStateName
+      ? STATE_LOCATIONS.find((s) => s.state === selectedStateName) || null
+      : null;
+    const restyle = (id: string | null, selected: boolean) => {
+      if (!id) return;
+      const marker = markers.get(id);
+      const campus = activeStateObj?.campuses.find((c) => c.id === id);
+      if (marker) {
+        marker.setIcon(
+          createPinIcon(activeStateObj ? campus?.letter : undefined, selected)
+        );
+      }
+    };
+    restyle(prevSelectedRef.current, false);
+    restyle(selectedCampusId, true);
+    prevSelectedRef.current = selectedCampusId;
+  }, [selectedCampusId, selectedStateName]);
 
   // Fly/zoom smoothly when selected state changes
   useEffect(() => {
