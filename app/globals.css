@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+:root {
+  --white: #ffffff;
+  --gray-5: #f6f6f6;
+  --lighter-gray: #f7f7f7;
+  --lightest-gray: #f8f8f8;
+  --gray-10: #ececec;
+  --light-gray: #dad8d6;
+  --gray-30: #c6c6c6;
+  --gray-50: #9f9fa0;
+  --medium-gray: #777779;
+  --gray-80: #666667;
+  --gray-100: #404041;
+  --gray-130: #2d2d2e;
+  --shark: #1e1f23;
+  --dark-gray: #191a18;
+  --black: #000000;
+
+  --lc-red: #a6192e;
+  --blue: #00a8d8;
+  --blue-5: #56c4e5;
+  --social-blues: #0ea9d6;
+  --card-link: #009ecc;
+  --card-link-active: #008bb2;
+  --footer-link: #1ba9d5;
+  --giving-green: #09c1a1;
+  --life-groups: #00946e;
+  --sunshine: #ffba0c;
+  --new-here: #36d3e8;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #404041;
+    font-family: var(--font-proxima-like), "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #009ecc;
+    outline-offset: 2px;
+  }
+}
+
+/* Live Now step-end pulse matching life.church */
+@keyframes liveNowPulse {
+  0%, 49% {
+    color: #9f9fa0;
+  }
+  50%, 100% {
+    color: #404041;
+  }
+}
+
+.live-status-pulse {
+  animation: liveNowPulse 2s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .live-status-pulse {
+    animation: none;
+    color: #404041;
+  }
+}
+
+/* Menu drawer entry animation */
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-drawer-animate {
+  animation: menuFadeIn 0.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-drawer-animate {
+    animation: none;
+  }
+}
+
+/* Container matching max-width 1200px + 16px horizontal padding */
+.lc-container {
+  width: 100%;
+  max-width: 1232px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Next step cards exact lift & shadow */
+.lc-action-card {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.5s ease, transform 0.5s ease;
+}
+
+.lc-action-card:hover {
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.25);
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-action-card {
+    transition: box-shadow 0.2s ease;
+  }
+  .lc-action-card:hover {
+    transform: none;
+  }
+}
+
+/* Button hover/active transitions */
+.lc-btn-primary-dark {
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 200px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.lc-btn-primary-dark:hover {
+  background-color: #ececec;
+}
+
+.lc-btn-primary-dark:active {
+  color: #666667;
+  transform: scale(0.99);
+}
+
+.lc-btn-secondary-dark {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 200px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.lc-btn-secondary-dark:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lc-btn-secondary-dark:active {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: scale(0.99);
+}
+
+.lc-btn-primary-light {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 200px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.lc-btn-primary-light:hover {
+  background-color: #2d2d2e;
+  border-color: #2d2d2e;
+  box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.25);
+}
+
+.lc-btn-primary-light:active {
+  transform: scale(0.99);
+}
+
+/* Custom location select styling */
+.lc-location-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #ffffff;
+  color: #404041;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(45, 45, 45, 0.25);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 24px;
+  height: 56px;
+  padding: 16px 48px 16px 24px;
+  width: 100%;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.lc-location-select::-ms-expand {
+  display: none;
+}
+
+.lc-location-select::picker-icon {
+  display: none;
+}
+
+.lc-location-select:hover {
+  box-shadow: 0px 6px 16px rgba(45, 45, 45, 0.35);
+}
+
+/* Media horizontal carousel track (scroll snap + no scrollbar) */
+.lc-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+
+.lc-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lc-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.lc-carousel-slide {
+  scroll-snap-align: start;
+}
+
+/* Leaflet map + MarkerCluster overrides matching life.church style */
+.lc-leaflet-map .leaflet-tile-pane {
+  filter: sepia(16%) saturate(78%) contrast(98%) brightness(102%);
+}
+
+.lc-leaflet-map .leaflet-control-zoom {
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  overflow: hidden;
+  margin-top: 12px !important;
+  margin-right: 12px !important;
+}
+
+.lc-leaflet-map .leaflet-control-zoom a {
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  color: #2d2d2e !important;
+  font-weight: 700 !important;
+  border-color: #ececec !important;
+}
+
+.lc-leaflet-map .leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  padding: 2px 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.lc-leaflet-map .leaflet-popup-content {
+  margin: 14px 20px;
+  text-align: center;
+  min-width: 170px;
+}
+
+.lc-leaflet-map .leaflet-popup-close-button {
+  color: #404041 !important;
+  font-size: 18px !important;
+  padding: 6px 8px 0 0 !important;
+}
+
+.lc-cluster-icon {
+  background: transparent;
+  border: 0;
+}
+
+.lc-pin-icon {
+  background: transparent;
+  border: 0;
+}
+
