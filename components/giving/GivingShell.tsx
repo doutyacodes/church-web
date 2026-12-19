@@ -11,7 +11,7 @@ const TABS = [
   { label: "FAQ", href: "/giving/faq" },
 ];
 
-export const GIVE_NOW_URL = "https://www.life.church/give";
+export const GIVE_NOW_URL = "/give";
 
 export function GivingShell({ children }: { children: React.ReactNode }) {
   return (

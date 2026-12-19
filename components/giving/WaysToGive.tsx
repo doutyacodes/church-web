@@ -80,7 +80,7 @@ export function WaysToGive() {
                 Give Now
               </PillLink>
               <PillLink
-                href="https://www.life.church/app"
+                href="/app"
                 outline
                 icon={<DownloadIcon className="w-5 h-5 shrink-0" />}
               >

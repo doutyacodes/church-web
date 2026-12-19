@@ -2,24 +2,30 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { LOCATION_GROUPS } from "@/lib/homepage";
 import { LocationPinAlertSvg, SelectDoubleChevronSvg } from "./Icons";
-import { usePreviewToast } from "./PreviewToastContext";
 
 export function HeroSection() {
   const [selectedLocation, setSelectedLocation] = useState("");
-  const { notify } = usePreviewToast();
+  const router = useRouter();
 
   const handleLocationChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const val = e.target.value;
     setSelectedLocation(val);
     if (!val) return;
-    const selectedLabel =
-      e.target.options[e.target.selectedIndex]?.text || val;
-    notify(
-      `Location Selected: ${selectedLabel}`,
-      "Campus detail pages will connect in the full multi-page build."
-    );
+    if (val === "Life.Church Online") {
+      document.getElementById("online")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    for (const group of LOCATION_GROUPS) {
+      const match = group.campuses.find((c) => c.name === val);
+      if (match) {
+        router.push(`/locations/${match.id}`);
+        return;
+      }
+    }
+    router.push("/locations");
   };
 
   return (

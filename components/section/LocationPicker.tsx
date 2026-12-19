@@ -15,7 +15,15 @@ export function LocationPicker({ label = "Choose a Location" }: { label?: string
       <select
         id="loc-picker"
         defaultValue=""
-        onChange={(e) => e.target.value && router.push("/locations")}
+        onChange={(e) => {
+          const val = e.target.value;
+          if (!val) return;
+          if (val === "online") {
+            router.push("/#online");
+            return;
+          }
+          router.push(`/locations/${val}`);
+        }}
         className="lc-location-select"
       >
         <option value="">{label}</option>

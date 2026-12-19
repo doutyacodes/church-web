@@ -2,8 +2,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { MediaCardItem, MediaSectionData } from "@/lib/media";
-import { usePreviewToast } from "./PreviewToastContext";
 
 function SectionPattern({
   pattern,
@@ -143,17 +143,23 @@ function SectionPattern({
   return null;
 }
 
+function getMediaCardHref(sectionId: string, itemId: string): string {
+  if (sectionId === "worship") return "/worship/albums";
+  if (sectionId === "leadership-podcast") return "/leadershippodcast";
+  return `/media/messages/${itemId}`;
+}
+
 function MediaCard({
   item,
+  sectionId,
   shape,
-  onSelect,
   index,
   total,
   eager,
 }: {
   item: MediaCardItem;
+  sectionId: string;
   shape: "landscape" | "square";
-  onSelect: (item: MediaCardItem) => void;
   index: number;
   total: number;
   eager?: boolean;
@@ -170,12 +176,8 @@ function MediaCard({
       aria-label={`${index + 1} of ${total}: ${item.title}`}
       className={`lc-carousel-slide shrink-0 ${sizeClass}`}
     >
-      <a
-        href={`#${item.id}`}
-        onClick={(e) => {
-          e.preventDefault();
-          onSelect(item);
-        }}
+      <Link
+        href={getMediaCardHref(sectionId, item.id)}
         className="relative block w-full h-full rounded-[8px] overflow-hidden shadow-[0_3px_10px_rgba(0,0,0,0.18)] group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009ecc]"
       >
         <Image
@@ -247,7 +249,7 @@ function MediaCard({
 
           <div className="h-1" />
         </div>
-      </a>
+      </Link>
     </div>
   );
 }
@@ -269,7 +271,6 @@ export function MediaCarouselSection({
   const [canNext, setCanNext] = useState(items.length > 1);
   const [statusMessage, setStatusMessage] = useState("");
   const userScrolledRef = useRef(false);
-  const { notify } = usePreviewToast();
 
   const updateScrollState = useCallback(() => {
     const track = trackRef.current;
@@ -335,13 +336,6 @@ export function MediaCarouselSection({
     const card = track.children[0] as HTMLElement | undefined;
     const step = (card ? card.offsetWidth + 16 : 360) * direction;
     track.scrollBy({ left: step, behavior: "smooth" });
-  };
-
-  const handleCardSelect = (item: MediaCardItem) => {
-    notify(
-      `${section.title}: ${item.title}`,
-      "Series & episode playback pages will connect in the next phase."
-    );
   };
 
   const HeadingTag = section.headingTag;
@@ -424,8 +418,8 @@ export function MediaCarouselSection({
           <MediaCard
             key={item.id}
             item={item}
+            sectionId={section.id}
             shape={section.cardShape}
-            onSelect={handleCardSelect}
             index={idx}
             total={items.length}
             eager={eager}
@@ -440,19 +434,12 @@ export function MediaCarouselSection({
   );
 
   const viewAllButton = (
-    <a
+    <Link
       href={section.viewAllHref}
-      onClick={(e) => {
-        e.preventDefault();
-        notify(
-          `${section.title} — View All`,
-          "Category archive pages will be added in the next phase."
-        );
-      }}
       className="inline-flex items-center justify-center bg-[#ececec] hover:bg-[#dad8d6] text-[#2d2d2e] text-[12px] font-bold rounded-[4px] px-3 py-1.5 min-w-[72px] min-h-[31px] transition-colors whitespace-nowrap shrink-0"
     >
       View All
-    </a>
+    </Link>
   );
 
   return (

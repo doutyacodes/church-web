@@ -34,7 +34,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     cardShape: "landscape",
     theme: "light",
     backgroundColor: "#ffffff",
-    viewAllHref: "#media-messages",
+    viewAllHref: "/media/messages",
     headingTag: "h2",
     items: [
       {
@@ -91,7 +91,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     cardShape: "square",
     theme: "dark",
     backgroundColor: "#000000",
-    viewAllHref: "#worship-albums",
+    viewAllHref: "/worship/albums",
     headingTag: "h2",
     items: [
       {
@@ -177,7 +177,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     cardShape: "landscape",
     theme: "dark",
     backgroundColor: "#009a74",
-    viewAllHref: "#media-lifegroups",
+    viewAllHref: "/media/lifegroups",
     headingTag: "h1",
     items: [
       {
@@ -227,7 +227,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     cardShape: "landscape",
     theme: "light",
     backgroundColor: "#f7f7f7",
-    viewAllHref: "#media-stories",
+    viewAllHref: "/media/stories",
     headingTag: "h2",
     items: [
       {
@@ -277,7 +277,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     cardShape: "landscape",
     theme: "light",
     backgroundColor: "#cbeaf7",
-    viewAllHref: "#leadership-podcast",
+    viewAllHref: "/leadershippodcast",
     headingTag: "h2",
     items: [
       {
@@ -328,7 +328,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     cardShape: "landscape",
     theme: "dark",
     backgroundColor: "#0d0d0d",
-    viewAllHref: "#media-switch",
+    viewAllHref: "/media/switch",
     headingTag: "h2",
     items: [
       {
@@ -380,7 +380,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     theme: "light",
     backgroundColor: "#ffffff",
     pattern: "loop-blobs",
-    viewAllHref: "#media-loop",
+    viewAllHref: "/media/loop",
     headingTag: "h2",
     items: [
       {
@@ -432,7 +432,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     theme: "dark",
     backgroundColor: "#082553",
     pattern: "konnect-hex",
-    viewAllHref: "#media-konnect",
+    viewAllHref: "/media/konnect",
     headingTag: "h2",
     items: [
       {
@@ -484,7 +484,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     theme: "dark",
     backgroundColor: "#0caee8",
     pattern: "crosstown-geo",
-    viewAllHref: "#media-crosstown",
+    viewAllHref: "/media/crosstown",
     headingTag: "h2",
     items: [
       {
@@ -536,7 +536,7 @@ export const MEDIA_SECTIONS: MediaSectionData[] = [
     theme: "light",
     backgroundColor: "#fdfcf2",
     pattern: "early-waves",
-    viewAllHref: "#media-early-childhood",
+    viewAllHref: "/media/early-childhood",
     headingTag: "h2",
     items: [
       {

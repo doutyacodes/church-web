@@ -216,9 +216,9 @@ export function ToolsPage() {
         small
         heading="Take your faith deeper"
         cards={[
-          { icon: <PhoneIcon className="w-12 h-12" />, title: "Life.Church App", body: "Connect with your location, watch messages, listen to music, give securely, check in, and more.", cta: { label: "Get the App", href: "/giving/ways" } },
+          { icon: <PhoneIcon className="w-12 h-12" />, title: "Life.Church App", body: "Connect with your location, watch messages, listen to music, give securely, check in, and more.", cta: { label: "Get the App", href: "/app" } },
           { icon: <BookOpenIcon className="w-12 h-12" />, title: "Bible App", body: "Have the Bible with you wherever you go with this free app for your phone or tablet.", cta: { label: "Get the App", href: "https://www.bible.com" } },
-          { icon: <MicIcon className="w-12 h-12" />, title: "Life.Church Podcast", body: "Practical, relevant, and biblical perspectives on topics that matter to you.", cta: { label: "Listen Now", href: "/media" } },
+          { icon: <MicIcon className="w-12 h-12" />, title: "Life.Church Podcast", body: "Practical, relevant, and biblical perspectives on topics that matter to you.", cta: { label: "Listen Now", href: "/media/messages" } },
         ]}
       />
       <CardGrid
@@ -227,9 +227,9 @@ export function ToolsPage() {
         small
         heading="Unlock your potential"
         cards={[
-          { icon: <MicIcon className="w-12 h-12" />, title: "Craig Groeschel Leadership Podcast", body: "Timely insights from Pastor Craig and his guests to make the most of your leadership potential.", cta: { label: "Listen Now", href: "/media" } },
+          { icon: <MicIcon className="w-12 h-12" />, title: "Craig Groeschel Leadership Podcast", body: "Timely insights from Pastor Craig and his guests to make the most of your leadership potential.", cta: { label: "Listen Now", href: "/leadershippodcast" } },
           { icon: <BookOpenIcon className="w-12 h-12" />, title: "Faith Building Articles", body: "Personal, practical articles with example prayers, spiritual growth tips, and Bible explainers.", cta: { label: "Start Reading", href: "https://finds.life.church" } },
-          { icon: <CrossIcon className="w-12 h-12" />, title: "Your Bible Guide", body: "Five steps to help you read and understand the Bible and grow closer to God.", cta: { label: "Learn More", href: "https://finds.life.church/beginners-guide-to-studying-the-bible/" } },
+          { icon: <CrossIcon className="w-12 h-12" />, title: "Your Bible Guide", body: "Five steps to help you read and understand the Bible and grow closer to God.", cta: { label: "Learn More", href: "/biblestudy" } },
         ]}
       />
       <CardGrid
@@ -311,7 +311,7 @@ export function ChurchesPage() {
         heading="More Free Tools From Life.Church"
         cards={[
           { image: pexels(PX.youthStudy, 800), title: "Bible App From YouVersion", body: "The Bible, free for everyone.", cta: { label: "Get the App", href: "https://www.bible.com" } },
-          { image: pexels(PX.creative, 800), title: "Craig Groeschel Leadership Podcast", body: "Leadership insights for your week.", cta: { label: "Listen", href: "/media" } },
+          { image: pexels(PX.creative, 800), title: "Craig Groeschel Leadership Podcast", body: "Leadership insights for your week.", cta: { label: "Listen", href: "/leadershippodcast" } },
           { image: pexels(PX.kidsClass, 800), title: "Bible App for Kids", body: "Bible stories that come to life.", cta: { label: "Get the App", href: "https://www.bible.com" } },
         ]}
       />
@@ -424,7 +424,7 @@ export function ChristmasPage() {
         icon={<EnvelopeIcon className="w-16 h-16" />}
         title="Invite a friend."
         body={<p>Think of someone who needs hope this Christmas. There’s no better gift than an invitation to come receive what can’t be found anywhere else.</p>}
-        ctas={[{ label: "Invite a Friend", href: "/new" }, { label: "Sign Up to Serve", href: "/serving" }]}
+        ctas={[{ label: "Invite a Friend", href: "/invite" }, { label: "Sign Up to Serve", href: "/serving" }]}
       />
       <section className="w-full bg-[#f6f6f6] py-14 sm:py-20">
         <div className="max-w-[820px] mx-auto px-4">

@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { STATE_LOCATIONS } from "@/lib/locations";
-import { usePreviewToast } from "@/components/PreviewToastContext";
 
 const LocationsMap = dynamic(() => import("@/components/LocationsMap"), {
   ssr: false,
@@ -35,12 +35,22 @@ function GlobeIconSvg() {
   );
 }
 
-export default function LocationsPage() {
+function LocationsInner() {
+  const searchParams = useSearchParams();
+  const initialStateParam = searchParams.get("open");
+
+  const resolvedInitialState = useMemo(() => {
+    if (!initialStateParam) return null;
+    const match = STATE_LOCATIONS.find(
+      (s) => s.state.toLowerCase() === initialStateParam.toLowerCase()
+    );
+    return match ? match.state : null;
+  }, [initialStateParam]);
+
   const [selectedStateName, setSelectedStateName] = useState<string | null>(
-    null
+    resolvedInitialState
   );
   const [selectedCampusId, setSelectedCampusId] = useState<string | null>(null);
-  const { notify } = usePreviewToast();
 
   const activeState = selectedStateName
     ? STATE_LOCATIONS.find((s) => s.state === selectedStateName) || null
@@ -167,29 +177,37 @@ export default function LocationsPage() {
                       return (
                         <li
                           key={campus.id}
-                          className="border-b border-[#ececec]"
+                          className={`border-b border-[#ececec] transition-colors ${
+                            isSelected ? "bg-[#e7faff]" : "hover:bg-[#f7f7f7]"
+                          }`}
                         >
-                          <button
-                            type="button"
-                            onClick={() => setSelectedCampusId(campus.id)}
-                            className={`w-full text-left px-6 py-4 flex items-start gap-3.5 transition-colors cursor-pointer ${
-                              isSelected
-                                ? "bg-[#e7faff]"
-                                : "hover:bg-[#f7f7f7]"
-                            }`}
-                          >
-                            <span className="w-7 h-7 rounded-full bg-[#2d2d2e] text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                              {campus.letter}
-                            </span>
-                            <div className="min-w-0">
-                              <p className="text-[16px] font-bold text-[#191a18] leading-snug">
-                                {campus.name}
-                              </p>
-                              <p className="text-[14px] text-[#666667] leading-snug mt-0.5">
-                                {campus.address}
-                              </p>
-                            </div>
-                          </button>
+                          <div className="px-6 py-4 flex items-start justify-between gap-3">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedCampusId(campus.id)}
+                              className="flex items-start gap-3.5 text-left min-w-0 flex-1 cursor-pointer"
+                            >
+                              <span className="w-7 h-7 rounded-full bg-[#2d2d2e] text-white text-[13px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                {campus.letter}
+                              </span>
+                              <div className="min-w-0">
+                                <p className="text-[16px] font-bold text-[#191a18] leading-snug">
+                                  {campus.name}
+                                </p>
+                                <p className="text-[14px] text-[#666667] leading-snug mt-0.5">
+                                  {campus.address}
+                                </p>
+                              </div>
+                            </button>
+
+                            <Link
+                              href={`/locations/${campus.id}`}
+                              aria-label={`View Life.Church ${campus.name} details`}
+                              className="text-[13px] font-bold text-[#009ecc] hover:underline whitespace-nowrap shrink-0 mt-1"
+                            >
+                              Details ›
+                            </Link>
+                          </div>
                         </li>
                       );
                     })}
@@ -198,21 +216,14 @@ export default function LocationsPage() {
               )}
             </div>
 
-            {/* Bottom Link */}
+            {/* Bottom Link -> /cities */}
             <div className="px-6 py-6 text-center">
-              <a
-                href="#bring-to-city"
-                onClick={(e) => {
-                  e.preventDefault();
-                  notify(
-                    "Bring Life.Church to Your City",
-                    "New campus inquiry page will be added in the next phase."
-                  );
-                }}
+              <Link
+                href="/cities"
                 className="text-[15px] font-semibold text-[#009ecc] hover:underline"
               >
                 Bring Life.Church to Your City
-              </a>
+              </Link>
             </div>
           </aside>
         </section>
@@ -220,5 +231,13 @@ export default function LocationsPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function LocationsPage() {
+  return (
+    <Suspense fallback={null}>
+      <LocationsInner />
+    </Suspense>
   );
 }

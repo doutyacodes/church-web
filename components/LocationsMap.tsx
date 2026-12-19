@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 import "leaflet.markercluster";
 import { CampusLocation, STATE_LOCATIONS } from "@/lib/locations";
-import { usePreviewToast } from "./PreviewToastContext";
 
 interface LocationsMapProps {
   selectedStateName: string | null;
@@ -45,13 +45,13 @@ export default function LocationsMap({
   const clusterGroupRef = useRef<L.MarkerClusterGroup | null>(null);
   const markersByIdRef = useRef<Map<string, L.Marker>>(new Map());
   const prevSelectedRef = useRef<string | null>(null);
-  const { notify } = usePreviewToast();
-  const notifyRef = useRef(notify);
+  const router = useRouter();
+  const routerRef = useRef(router);
   const onSelectCampusRef = useRef(onSelectCampus);
 
   useEffect(() => {
-    notifyRef.current = notify;
-  }, [notify]);
+    routerRef.current = router;
+  }, [router]);
 
   useEffect(() => {
     onSelectCampusRef.current = onSelectCampus;
@@ -100,14 +100,11 @@ export default function LocationsMap({
     map.on("popupopen", (e) => {
       const popupEl = e.popup.getElement();
       if (!popupEl) return;
-      const btn = popupEl.querySelector<HTMLButtonElement>("[data-campus-learn]");
+      const btn = popupEl.querySelector<HTMLButtonElement>("[data-campus-slug]");
       if (btn) {
         btn.onclick = () => {
-          const campusName = btn.getAttribute("data-campus-learn") || "Campus";
-          notifyRef.current(
-            `Life.Church ${campusName}`,
-            "Individual campus detail pages will be added in the next phase."
-          );
+          const slug = btn.getAttribute("data-campus-slug");
+          if (slug) routerRef.current.push(`/locations/${slug}`);
         };
       }
     });
@@ -159,7 +156,7 @@ export default function LocationsMap({
       marker.bindPopup(
         `<div>
           <div style="font-weight:700;font-size:17px;color:#191a18;line-height:1.25;">Life.Church ${campus.name}</div>
-          <button type="button" data-campus-learn="${campus.name}" style="margin-top:6px;font-size:15px;font-weight:600;color:#009ecc;background:none;border:none;cursor:pointer;padding:2px 4px;">Learn More</button>
+          <button type="button" data-campus-slug="${campus.id}" style="margin-top:6px;font-size:15px;font-weight:600;color:#009ecc;background:none;border:none;cursor:pointer;padding:2px 4px;">Learn More</button>
         </div>`
       );
 

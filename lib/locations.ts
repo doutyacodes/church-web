@@ -463,3 +463,47 @@ export const STATE_LOCATIONS: StateLocations[] = [
     ],
   },
 ];
+
+const CAMPUS_PASTORS = [
+  "Brian Atkins",
+  "Sam Roberts",
+  "Jordan Miller",
+  "Taylor Brooks",
+  "Caleb Hayes",
+  "Marcus Reed",
+  "Hannah Foster",
+  "Nathan Cole",
+];
+
+export interface CampusDetailInfo {
+  campus: CampusLocation;
+  state: string;
+  abbr: string;
+  pastor: string;
+  phone: string;
+}
+
+export function getAllCampusDetails(): CampusDetailInfo[] {
+  const list: CampusDetailInfo[] = [];
+  let idx = 0;
+  for (const s of STATE_LOCATIONS) {
+    for (const c of s.campuses) {
+      const num = 200 + ((idx * 37) % 700);
+      const last = 1000 + ((idx * 419) % 8900);
+      list.push({
+        campus: c,
+        state: s.state,
+        abbr: s.abbr,
+        pastor: CAMPUS_PASTORS[idx % CAMPUS_PASTORS.length],
+        phone: `555-${num}-${last}`,
+      });
+      idx += 1;
+    }
+  }
+  return list;
+}
+
+export function getCampusBySlug(slug: string): CampusDetailInfo {
+  const all = getAllCampusDetails();
+  return all.find((item) => item.campus.id === slug) ?? all[0];
+}
