@@ -11,20 +11,24 @@ import {
 } from "@/lib/homepage";
 import { LifeChurchLogo, UserAvatarSvg } from "./Icons";
 import { usePreviewToast } from "./PreviewToastContext";
+import { useAuth } from "./AuthContext";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const { notify } = usePreviewToast();
+  const { user, unreadNotifications, logout } = useAuth();
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !profileMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        setProfileMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
@@ -35,6 +39,7 @@ export function Header() {
         !headerRef.current.contains(event.target as Node)
       ) {
         setMenuOpen(false);
+        setProfileMenuOpen(false);
       }
     };
 
@@ -44,7 +49,7 @@ export function Header() {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [menuOpen]);
+  }, [menuOpen, profileMenuOpen]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -120,23 +125,134 @@ export function Header() {
             </ul>
           </div>
 
-          {/* Right: Log In + Menu Toggle */}
+          {/* Right: Log In / Profile Dropdown + Menu Toggle */}
           <ul className="flex items-center list-none m-0 p-0 shrink-0">
-            <li className="mr-5">
-              <button
-                type="button"
-                onClick={() =>
-                  notify(
-                    "Log In",
-                    "Authentication portal UI will connect in the backend phase."
-                  )
-                }
-                className="inline-flex items-center gap-2 text-[14px] font-semibold uppercase leading-6 text-[#404041] hover:text-[#009ecc] transition-colors cursor-pointer whitespace-nowrap"
-                aria-label="Log in to your account"
-              >
-                <UserAvatarSvg className="w-6 h-6 shrink-0" />
-                <span className="hidden sm:inline">LOG IN</span>
-              </button>
+            <li className="mr-5 relative">
+              {user ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setProfileMenuOpen((prev) => !prev);
+                    }}
+                    aria-expanded={profileMenuOpen}
+                    aria-haspopup="menu"
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold uppercase leading-6 text-[#404041] hover:text-[#b91c1c] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {user.avatarUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={user.avatarUrl}
+                        alt=""
+                        className="w-7 h-7 rounded-full object-cover border border-[#e5e5e5]"
+                      />
+                    ) : (
+                      <UserAvatarSvg className="w-6 h-6 shrink-0" />
+                    )}
+                    <span className="hidden sm:inline max-w-[120px] truncate">
+                      {user.name.split(" ")[0]}
+                    </span>
+                    {unreadNotifications > 0 && (
+                      <span
+                        className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#b91c1c] text-white text-[10px] font-bold"
+                        aria-label={`${unreadNotifications} unread notifications`}
+                      >
+                        {unreadNotifications}
+                      </span>
+                    )}
+                  </button>
+
+                  {profileMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Account menu"
+                      className="absolute right-0 top-[calc(100%+14px)] w-64 bg-white border border-[#e5e5e5] rounded-lg shadow-[0_12px_32px_rgba(0,0,0,0.12)] py-2 z-[120]"
+                    >
+                      <div className="px-4 py-2.5 border-b border-[#ececec]">
+                        <p className="text-[14px] font-bold text-[#191a18] truncate">
+                          {user.name}
+                        </p>
+                        <p className="text-[12px] text-[#777779] truncate">
+                          {user.email}
+                        </p>
+                        {user.role === "admin" && (
+                          <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-[#fef2f2] text-[#b91c1c] border border-[#fecaca]">
+                            Admin
+                          </span>
+                        )}
+                      </div>
+                      <Link
+                        href="/coupled"
+                        role="menuitem"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="block px-4 py-2.5 text-[14px] font-semibold text-[#191a18] hover:bg-[#fef2f2] hover:text-[#b91c1c] transition-colors"
+                      >
+                        Qoupled Home
+                      </Link>
+                      <Link
+                        href="/coupled/browse"
+                        role="menuitem"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="block px-4 py-2.5 text-[14px] text-[#404041] hover:bg-[#f7f7f7] transition-colors"
+                      >
+                        Browse Matrimony Profiles
+                      </Link>
+                      <Link
+                        href="/coupled/dashboard"
+                        role="menuitem"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="flex items-center justify-between px-4 py-2.5 text-[14px] text-[#404041] hover:bg-[#f7f7f7] transition-colors"
+                      >
+                        <span>My Dashboard</span>
+                        {unreadNotifications > 0 && (
+                          <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#b91c1c] text-white">
+                            {unreadNotifications}
+                          </span>
+                        )}
+                      </Link>
+                      <Link
+                        href="/coupled/messages"
+                        role="menuitem"
+                        onClick={() => setProfileMenuOpen(false)}
+                        className="block px-4 py-2.5 text-[14px] text-[#404041] hover:bg-[#f7f7f7] transition-colors"
+                      >
+                        Messages
+                      </Link>
+                      {user.role === "admin" && (
+                        <Link
+                          href="/coupled/admin"
+                          role="menuitem"
+                          onClick={() => setProfileMenuOpen(false)}
+                          className="block px-4 py-2.5 text-[14px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2] transition-colors border-t border-[#f0f0f0]"
+                        >
+                          Matrimony Admin Panel
+                        </Link>
+                      )}
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={async () => {
+                          setProfileMenuOpen(false);
+                          await logout();
+                        }}
+                        className="w-full text-left px-4 py-2.5 text-[14px] text-[#666667] hover:bg-[#f7f7f7] hover:text-[#191a18] border-t border-[#ececec] mt-1 cursor-pointer"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-2 text-[14px] font-semibold uppercase leading-6 text-[#404041] hover:text-[#009ecc] transition-colors whitespace-nowrap"
+                  aria-label="Log in to your account"
+                >
+                  <UserAvatarSvg className="w-6 h-6 shrink-0" />
+                  <span className="hidden sm:inline">LOG IN</span>
+                </Link>
+              )}
             </li>
             <li>
               <button

@@ -62,9 +62,23 @@ export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
     description:
       "Discover original Life.Church Worship music and connect with our team.",
   },
+  {
+    id: "qoupled",
+    label: "Coupled",
+    href: "/coupled",
+    description:
+      "QOUPLED Christian Matrimony — connect with verified believers in faith and family.",
+  },
 ];
 
 export const WAYS_TO_CONNECT_ITEMS: NavLinkItem[] = [
+  {
+    id: "qoupled-matrimony",
+    label: "Qoupled Matrimony",
+    href: "/coupled",
+    description:
+      "Create your Christian matrimony profile, browse verified matches, and connect with faith-aligned families.",
+  },
   {
     id: "kids",
     label: "Kids",
@@ -290,6 +304,7 @@ export const FOOTER_NAV_LINKS = [
   { label: "Watch", href: "/media" },
   { label: "Locations", href: "/locations" },
   { label: "Give", href: "/giving" },
+  { label: "Coupled", href: "/coupled" },
   { label: "Tools", href: "/tools" },
   { label: "For Churches", href: "/churches" },
   { label: "Careers", href: "/careers" },
