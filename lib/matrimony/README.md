@@ -17,19 +17,22 @@ Every command works on the database named in `.env.local`.
 | `MATRIMONY_SECRET` | Encrypts identity documents, at least 32 random characters. Use the same value everywhere and keep a copy: without it the documents cannot be opened |
 | `MATRIMONY_UPLOAD_URL` | Address of `upload.php` on the hosting |
 | `MATRIMONY_PHOTO_URL` | Address of its `images` folder |
-| `MATRIMONY_UPLOAD_KEY` | The key in `config.php` next to `upload.php` |
+| `MATRIMONY_UPLOAD_KEY` | The key in `config.php` next to our own `upload.php`. Empty while Qoupled's script is used |
 
 ## Photos
 
-While the two addresses are empty, photos are saved in `.data/photos`. That is fine on your own computer, but a host such as Vercel forgets those files, so the live site needs the script:
+A photo goes from the browser to this site, which checks the login, resizes it, removes hidden data such as the location, and passes it on to a script on the hosting. The database keeps only the file name.
+
+**In use now:** Qoupled's script, with `MATRIMONY_UPLOAD_URL` set to `https://wowfy.in/quopled/upload.php`, `MATRIMONY_PHOTO_URL` set to `https://wowfy.in/quopled/images` and no key. It has two limits: a photo that a member removes stays on the hosting, and the script itself accepts files from anyone.
+
+**Our own script** has neither limit. To change over:
 
 1. Upload the folder `hosting/matrimony-photos`, with its hidden `.htaccess` files, to the hosting.
 2. Check that `config.php` is there. If not, copy `config.example.php` and put in a long random key.
-3. Fill in the three settings above, for example `https://example.com/matrimony-photos/upload.php` and `https://example.com/matrimony-photos/images`.
+3. Change the three settings here and on the live site.
+4. Move the photos that are already saved, because they do not move by themselves.
 
-Choose the place before members add photos. Photos already saved in one place do not move to the other.
-
-A photo goes from the browser to this site, which checks the login, resizes it, removes hidden data such as the location, and passes it on. Only this site knows the key, so nobody else can use the script. A removed photo is deleted from the hosting too.
+With both addresses empty, photos are saved in `.data/photos`. That only works on your own computer.
 
 ## Rules to keep
 

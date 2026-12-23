@@ -133,10 +133,10 @@ async function removeFiles(files) {
   const { MATRIMONY_UPLOAD_URL: url, MATRIMONY_UPLOAD_KEY: key } = process.env;
   for (const file of files) {
     if (!url) await unlink(`.data/photos/${file}`).catch(() => {});
-    else {
+    else if (key) {
       const body = new FormData();
       body.append("remove", file);
-      await fetch(url, { method: "POST", body, headers: { "X-Upload-Key": key ?? "" } }).catch(() => {});
+      await fetch(url, { method: "POST", body, headers: { "X-Upload-Key": key } }).catch(() => {});
     }
   }
 }
