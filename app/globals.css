@@ -346,3 +346,143 @@
   border: 0;
 }
 
+/* Native accessible <dialog> lightbox containment & backdrop */
+dialog.jsc-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.jsc-dialog::backdrop {
+  background-color: rgba(15, 13, 12, 0.88);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible responsive table wrapper (adaptive stacked layout inside narrow containers) */
+.jsc-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.jsc-responsive-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+@container (inline-size < 540px) {
+  .jsc-responsive-table,
+  .jsc-responsive-table thead,
+  .jsc-responsive-table tbody,
+  .jsc-responsive-table tr,
+  .jsc-responsive-table th,
+  .jsc-responsive-table td {
+    display: block;
+  }
+
+  .jsc-responsive-table thead {
+    display: none;
+  }
+
+  .jsc-responsive-table tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #e5dfd5;
+    border-radius: 0.75rem;
+    overflow: clip;
+  }
+
+  .jsc-responsive-table tbody th {
+    padding: 0.75rem 1rem 0.25rem;
+    font-weight: 700;
+    border-bottom: none;
+  }
+
+  .jsc-responsive-table tbody td {
+    padding: 0.25rem 1rem 0.75rem;
+    border-bottom: none;
+  }
+
+  .jsc-responsive-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #6e6a64;
+  }
+}
+
+/* Accessible <details> disclosures with leading marker directly beside summary text */
+.jsc-accordion details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.jsc-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.jsc-accordion details > summary .jsc-chevron {
+  transition: transform 0.2s ease;
+  transform: rotate(-90deg);
+}
+
+.jsc-accordion details[open] > summary .jsc-chevron {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsc-accordion details > summary .jsc-chevron {
+    transition: none;
+  }
+}
+
+/* Scroll-driven progressive reveal for Timeline Tree nodes */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes jsc-tree-enter {
+      from {
+        opacity: 0.25;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .jsc-tree-reveal {
+      animation: jsc-tree-enter auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+/* Hide scrollbars cleanly inside horizontal filmstrip while preserving scroll */
+.jsc-no-scrollbar {
+  scrollbar-width: none;
+}
+.jsc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gentle crossfade keyframe for era switches (compositor-only) */
+@keyframes jsc-era-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jsc-era-fade {
+    animation: jsc-era-fade 0.35s ease-out both;
+  }
+}
+
+

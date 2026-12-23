@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { PlainShell, ChurchesPage } from "@/components/sections/SinglePages";
+import React, { Suspense } from "react";
+import { ChurchesDirectoryView } from "@/components/churches/ChurchesDirectoryView";
 
 export const metadata: Metadata = {
-  title: "Free Resources for Churches | Life.Church",
-  description: "Created for churches, by churches.",
+  title: "Churches & Parish Directory | Jacobite Syriac Orthodox Church",
+  description:
+    "Explore parishes and church locations on the interactive directory map, filter by region or city, and view local congregation details.",
 };
 
-export default function Page() {
+export default function ChurchesPage() {
   return (
-    <PlainShell>
-      <ChurchesPage />
-    </PlainShell>
+    <Suspense fallback={null}>
+      <ChurchesDirectoryView />
+    </Suspense>
   );
 }

@@ -67,7 +67,7 @@ export function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-[100] bg-white/95 backdrop-blur-sm border-b border-[#e6e0d6] w-full"
+      className="sticky top-0 z-[999] isolate transform-gpu bg-white border-b border-[#e6e0d6] w-full"
     >
       <div className="jsc-container">
         <nav
@@ -101,6 +101,18 @@ export function Header() {
 
             <ul className="hidden lg:flex items-center list-none m-0 p-0 gap-6 xl:gap-7">
               {PRIMARY_NAV_ITEMS.map((item) => {
+                if (item.disabled) {
+                  return (
+                    <li key={item.id} className="relative shrink-0">
+                      <span
+                        aria-disabled="true"
+                        className="inline-flex items-center h-[76px] text-[14px] font-semibold tracking-[-0.005em] border-b-2 border-transparent text-[#8c867c] cursor-default select-none whitespace-nowrap"
+                      >
+                        {item.label}
+                      </span>
+                    </li>
+                  );
+                }
                 const isCurrent =
                   item.href.startsWith("/") &&
                   (pathname === item.href ||
@@ -127,7 +139,7 @@ export function Header() {
             </ul>
           </div>
 
-          {/* Right: Sign In / Account + Divider + Menu Trigger */}
+          {/* Right: Sign In + Divider + Menu Trigger */}
           <ul className="flex items-center list-none m-0 p-0 shrink-0 gap-4 sm:gap-5">
             <li>
               <Link
@@ -197,6 +209,23 @@ export function Header() {
           <div className="lg:hidden border-b border-[#e5dfd5] pb-4">
             <ul className="list-none m-0 p-0 divide-y divide-[#ece8e1]">
               {PRIMARY_NAV_ITEMS.map((item) => {
+                if (item.disabled) {
+                  return (
+                    <li key={item.id}>
+                      <span
+                        aria-disabled="true"
+                        className="flex flex-col py-3 px-2 cursor-default select-none"
+                      >
+                        <span className="text-[16px] font-bold text-[#8c867c]">
+                          {item.label}
+                        </span>
+                        <span className="text-[14px] text-[#8c867c] mt-0.5">
+                          {item.description}
+                        </span>
+                      </span>
+                    </li>
+                  );
+                }
                 const isCurrent =
                   item.href.startsWith("/") &&
                   (pathname === item.href ||

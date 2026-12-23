@@ -84,8 +84,8 @@ export const FAITH_ACTION_LINKS = [
   },
   {
     label: "Watch Live on Malankara Vision",
-    href: "https://www.youtube.com/@MalankaraVision1",
-    external: true,
+    href: "/media",
+    external: false,
   },
   {
     label: "Read the Official Peshitta Bible",
@@ -269,21 +269,21 @@ export const COMMUNITY_PILLARS: CommunityPillar[] = [
   },
   {
     id: "matrimony",
-    tabLabel: "Qoupleed Matrimony",
-    headline: "Verified Christian Matrimony Built on Shared Faith.",
+    tabLabel: "Church Matrimony",
+    headline: "Find Someone Who Shares Your Faith.",
     quoteOrMotto:
-      "Built for Jacobite and Christian families seeking purpose-driven, moderated connections.",
+      "Families can begin the search together. The choice, and every conversation, is yours.",
     description:
-      "Integrated directly into the Church community, Qoupleed lets members create verified matrimony profiles, filter by denomination and parish, and connect safely.",
+      "Integrated directly into the Church community, our matrimony portal lets individuals and parents register, complete compatibility and personality assessments, and connect safely.",
     highlights: [
-      "Church moderator profile verification before public listing",
-      "Contact phone & email stay private until accepted mutual sharing",
-      "Filter by age, parish, denomination, location & education",
+      "Separate roles for individuals and parents with private chats",
+      "Matches built directly from each member's own test answers",
+      "Identity document and church letter verification review",
     ],
     image: "/images/jacobite/gallery-6.jpg",
     imageAlt: "Parish families, sisters, and community gathered together",
-    ctaLabel: "Open Qoupleed Matrimony",
-    ctaHref: "/matrimony",
+    ctaLabel: "Explore Matrimony",
+    ctaHref: "/community#matrimony",
   },
   {
     id: "mjssa",

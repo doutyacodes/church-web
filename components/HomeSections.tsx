@@ -342,10 +342,10 @@ export function HomeSections() {
 
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
-                href="/locations"
+                href="/churches"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-[#7d1422] hover:bg-[#5b0d17] text-white text-[14px] font-bold transition-colors"
               >
-                Find a Church
+                Browse Churches
               </Link>
               <Link
                 href="/who-we-are#dioceses"
@@ -392,7 +392,7 @@ export function HomeSections() {
               {activeRegionData.items.map((item) => (
                 <Link
                   key={item.diocese}
-                  href="/locations"
+                  href="/churches"
                   className="p-4 rounded-lg border border-[#ece8e1] hover:border-[#7d1422] bg-[#faf9f6] transition-colors block"
                 >
                   <p className="text-[15px] font-bold text-[#181716]">
@@ -669,8 +669,8 @@ export function HomeSections() {
               <Link href="/who-we-are" className="text-[#7d1422] hover:underline">
                 Holy Episcopal Synod
               </Link>
-              <Link href="/locations" className="text-[#181716] hover:text-[#7d1422]">
-                Our Dioceses
+              <Link href="/churches" className="text-[#181716] hover:text-[#7d1422]">
+                Our Churches
               </Link>
             </div>
           </div>
@@ -732,10 +732,10 @@ export function HomeSections() {
               </p>
               <div className="pt-2">
                 <Link
-                  href="/locations"
+                  href="/churches"
                   className="inline-flex items-center justify-center px-7 py-3 rounded-md bg-white hover:bg-[#f2ede4] text-[#181716] text-[14.5px] font-bold transition-colors"
                 >
-                  Find Your Church
+                  Browse Churches
                 </Link>
               </div>
             </div>

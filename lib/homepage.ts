@@ -5,6 +5,7 @@ export interface NavLinkItem {
   description: string;
   isLive?: boolean;
   external?: boolean;
+  disabled?: boolean;
 }
 
 export interface DioceseLocationGroup {
@@ -21,20 +22,6 @@ export interface NextStepCardItem {
 
 export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
   {
-    id: "our-church",
-    label: "Our Church",
-    href: "/who-we-are",
-    description:
-      "Apostolic heritage from St. Peter at Antioch (AD 37) and St. Thomas in India (AD 52), dioceses, and leadership.",
-  },
-  {
-    id: "faith-worship",
-    label: "Faith & Worship",
-    href: "/worship",
-    description:
-      "West Syriac Liturgy of St. James, the Nicene Creed, Peshitta Bible, and liturgical calendar.",
-  },
-  {
     id: "media",
     label: "Media",
     href: "/media",
@@ -42,25 +29,32 @@ export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
       "Ecclesiastical gallery, liturgical services, sacred traditions, and Malankara Vision resources.",
   },
   {
+    id: "churches",
+    label: "Churches",
+    href: "/churches",
+    description:
+      "Explore parishes, church locations, and metropolitan dioceses across regions and the global diaspora.",
+  },
+  {
+    id: "organization",
+    label: "Organization",
+    href: "/organization",
+    description:
+      "Canonical diocesan structure, patriarchal governance, the 1876 Mulamthuruthy Synod, and Church institutions.",
+  },
+  {
     id: "community",
     label: "Community",
-    href: "/matrimony",
+    href: "/community",
     description:
-      "Verified Church community connections including Qoupleed Matrimony, Youth Association, MJSSA, and fellowships.",
+      "Youth Association, MJSSA Sunday School, Martha Mariyam Vanitha Samajam, and the official Church Matrimony portal.",
   },
   {
-    id: "find-a-church",
-    label: "Find a Church",
-    href: "/locations",
-    description:
-      "Explore Malankara dioceses across Kerala, India, the Middle East, Europe, the Americas, and Australia.",
-  },
-  {
-    id: "give",
-    label: "Give",
-    href: "/giving",
-    description:
-      "Support Church charitable missions, educational initiatives, and parish ministry.",
+    id: "interactive",
+    label: "Interactive",
+    href: "#",
+    description: "Interactive features coming soon.",
+    disabled: true,
   },
 ];
 
@@ -68,54 +62,54 @@ export const WAYS_TO_CONNECT_ITEMS: NavLinkItem[] = [
   {
     id: "youth-association",
     label: "Youth Association",
-    href: "/switch",
+    href: "/community#youth",
     description:
       "The official youth wing of the Church fostering prayer, scripture study, leadership, and social commitment.",
   },
   {
     id: "mjssa",
     label: "MJSSA Sunday School",
-    href: "/kids",
+    href: "/community#mjssa",
     description:
       "Malankara Jacobite Syrian Sunday School Association — nurturing children in Orthodox faith and Scripture.",
   },
   {
     id: "vanitha-samajam",
     label: "Vanitha Samajam",
-    href: "/serving",
+    href: "/community#samajam",
     description:
       "Faith in Action through Love and Service — women's prayer fellowship, charity, and parish care.",
   },
   {
-    id: "qoupleed",
-    label: "Qoupleed Matrimony",
+    id: "matrimony",
+    label: "Church Matrimony",
     href: "/matrimony",
     description:
-      "Verified Christian matrimony portal connecting families within the Church community.",
+      "Official Christian matrimony portal connecting families and individuals within the Church community.",
   },
   {
     id: "dioceses",
-    label: "Dioceses Directory",
-    href: "/locations",
+    label: "Churches & Dioceses",
+    href: "/churches",
     description:
-      "Metropolitan districts spanning Kerala, Rest of India, and the global diaspora under the Holy Synod.",
+      "Interactive parish directory and metropolitan districts spanning Kerala, India, and global regions.",
   },
 ];
 
 export const ABOUT_US_ITEMS: NavLinkItem[] = [
   {
-    id: "church-history",
-    label: "Church History",
-    href: "/who-we-are",
+    id: "church-organization",
+    label: "Organization",
+    href: "/organization",
     description:
-      "From the See of Antioch and the 1876 Mulamthuruthy Synod to the living Malankara Church today.",
+      "Canonical governance, diocesan structure, the 1876 Mulamthuruthy Synod, and hierarchy.",
   },
   {
-    id: "our-faith",
-    label: "Syriac Orthodox Faith",
-    href: "/worship",
+    id: "media-broadcasts",
+    label: "Media & Broadcasts",
+    href: "/media",
     description:
-      "Theosis, Miaphysite Christology, Peshitta Holy Bible, and the first three Ecumenical Councils.",
+      "Ecclesiastical gallery, liturgical services, and official Malankara Vision YouTube broadcasts.",
   },
   {
     id: "our-saints",
@@ -134,11 +128,12 @@ export const ABOUT_US_ITEMS: NavLinkItem[] = [
     external: true,
   },
   {
-    id: "seminary",
-    label: "MSOTS Udayagiri",
-    href: "/churches",
+    id: "patriarchate",
+    label: "Syriac Orthodox Patriarchate",
+    href: "https://syriacpatriarchate.org/",
     description:
-      "Malankara Syrian Orthodox Theological Seminary training clergy in theology, liturgy, and canon law.",
+      "Official portal of the Holy Apostolic See of Antioch and All the East.",
+    external: true,
   },
   {
     id: "contact-whatsapp",
@@ -259,9 +254,9 @@ export const NEXT_STEP_CARDS: NextStepCardItem[] = [
   },
   {
     id: "dioceses",
-    title: "Explore Dioceses",
+    title: "Explore Churches",
     description: "Connect with our parishes across India and the world.",
-    href: "/locations",
+    href: "/churches",
   },
   {
     id: "youth",
@@ -272,42 +267,37 @@ export const NEXT_STEP_CARDS: NextStepCardItem[] = [
 ];
 
 export const FOOTER_NAV_LINKS = [
-  { label: "Our Church", href: "/who-we-are" },
-  { label: "Faith & Worship", href: "/worship" },
-  { label: "Dioceses", href: "/locations" },
+  { label: "Home", href: "/" },
   { label: "Media", href: "/media" },
-  { label: "Community", href: "/matrimony" },
-  { label: "Give", href: "/giving" },
+  { label: "Churches", href: "/churches" },
+  { label: "Organization", href: "/organization" },
+  { label: "Community", href: "/community" },
 ];
 
 export const FOOTER_OUR_CHURCH_LINKS = [
-  { label: "History", href: "/who-we-are" },
-  { label: "Leadership", href: "/who-we-are#leadership" },
-  { label: "Dioceses", href: "/locations" },
-  { label: "Saints", href: "https://www.oursaints.org/" },
-  { label: "Organizations", href: "/serving" },
+  { label: "Home", href: "/" },
+  { label: "Organization", href: "/organization" },
+  { label: "Churches", href: "/churches" },
+  { label: "Our Saints", href: "https://www.oursaints.org/" },
 ];
 
 export const FOOTER_FAITH_LIFE_LINKS = [
-  { label: "Holy Qurbana", href: "/worship" },
-  { label: "Peshitta Bible", href: "https://www.peshittabible.org/" },
-  { label: "Liturgical Calendar", href: "/#daily-faith" },
   { label: "Media", href: "/media" },
-  { label: "Sunday School (MJSSA)", href: "/kids" },
+  { label: "Peshitta Bible", href: "https://www.peshittabible.org/" },
+  { label: "Malankara Vision", href: "https://www.youtube.com/@MalankaraVision1" },
+  { label: "Syriac Orthodox Patriarchate", href: "https://syriacpatriarchate.org/" },
 ];
 
 export const FOOTER_GET_INVOLVED_LINKS = [
-  { label: "Community & Matrimony", href: "/matrimony" },
-  { label: "Find a Church", href: "/locations" },
-  { label: "Youth Association", href: "/switch" },
-  { label: "Give", href: "/giving" },
+  { label: "Community", href: "/community" },
+  { label: "Matrimony", href: "/matrimony" },
+  { label: "Matrimony Sign In", href: "/matrimony/login" },
   { label: "Contact Us", href: "https://wa.me/918606815628" },
 ];
 
 export const FOOTER_LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
-  { label: "Accessibility", href: "/vulnerability-disclosure-program" },
 ];
 
 export const RELATED_CONTENT_LINKS = [

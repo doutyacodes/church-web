@@ -159,10 +159,10 @@ export function HeroSection() {
                 Discover Our Church
               </Link>
               <Link
-                href="/locations"
+                href="/churches"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-white/45 hover:border-white bg-[#141312]/40 hover:bg-[#141312]/75 text-white text-[14px] font-semibold transition-colors"
               >
-                Find a Church
+                Explore Churches
               </Link>
             </div>
           </div>

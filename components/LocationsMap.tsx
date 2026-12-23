@@ -16,16 +16,17 @@ interface LocationsMapProps {
 }
 
 function createPinIcon(letter?: string, isSelected?: boolean) {
-  const fill = isSelected ? "#009ecc" : "#2d2d2e";
+  const fill = isSelected ? "#520a14" : "#7d1422";
+  const ringStroke = isSelected ? 'stroke="#e6c88a" stroke-width="1.5"' : 'stroke="#ffffff" stroke-width="1"';
   const labelSvg = letter
     ? `<text x="15" y="18.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="sans-serif">${letter}</text>`
-    : `<circle cx="15" cy="14" r="4" fill="#2d2d2e" />`;
+    : `<circle cx="15" cy="14" r="4" fill="#ffffff" />`;
 
   return L.divIcon({
     className: "lc-pin-icon",
     html: `
       <svg width="30" height="40" viewBox="0 0 30 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));">
-        <path d="M15 0C6.716 0 0 6.716 0 15C0 25.5 15 40 15 40C15 40 30 25.5 30 15C30 6.716 23.284 0 15 0Z" fill="${fill}" />
+        <path d="M15 0C6.716 0 0 6.716 0 15C0 25.5 15 40 15 40C15 40 30 25.5 30 15C30 6.716 23.284 0 15 0Z" fill="${fill}" ${ringStroke} />
         ${labelSvg}
       </svg>
     `,
@@ -88,7 +89,7 @@ export default function LocationsMap({
         const size = count >= 15 ? 54 : count >= 5 ? 46 : 38;
         return L.divIcon({
           className: "lc-cluster-icon",
-          html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:#2d2d2e;color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,0.32);border:2px solid rgba(255,255,255,0.22);">${count}</div>`,
+          html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:#7d1422;color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 3px 10px rgba(82,10,20,0.35);border:2px solid rgba(255,255,255,0.45);">${count}</div>`,
           iconSize: [size, size],
           iconAnchor: [size / 2, size / 2],
         });
@@ -150,13 +151,14 @@ export default function LocationsMap({
       const isSelected = campus.id === prevSelectedRef.current;
       const marker = L.marker([campus.lat, campus.lng], {
         icon: createPinIcon(showLetter ? campus.letter : undefined, isSelected),
-        title: `Life.Church ${campus.name}`,
+        title: `${campus.name} Church`,
       });
 
       marker.bindPopup(
         `<div>
-          <div style="font-weight:700;font-size:17px;color:#191a18;line-height:1.25;">Life.Church ${campus.name}</div>
-          <button type="button" data-campus-slug="${campus.id}" style="margin-top:6px;font-size:15px;font-weight:600;color:#009ecc;background:none;border:none;cursor:pointer;padding:2px 4px;">Learn More</button>
+          <div style="font-weight:700;font-size:17px;color:#181716;line-height:1.25;">${campus.name}</div>
+          <div style="font-size:12.5px;color:#55524d;margin-top:3px;">${campus.address}</div>
+          <button type="button" data-campus-slug="${campus.id}" style="margin-top:8px;font-size:14px;font-weight:700;color:#7d1422;background:none;border:none;cursor:pointer;padding:2px 4px;">View Church Details</button>
         </div>`
       );
 
