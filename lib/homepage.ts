@@ -44,7 +44,7 @@ export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
   {
     id: "community",
     label: "Community",
-    href: "/coupled",
+    href: "/matrimony",
     description:
       "Verified Church community connections including Qoupleed Matrimony, Youth Association, MJSSA, and fellowships.",
   },
@@ -89,7 +89,7 @@ export const WAYS_TO_CONNECT_ITEMS: NavLinkItem[] = [
   {
     id: "qoupleed",
     label: "Qoupleed Matrimony",
-    href: "/coupled",
+    href: "/matrimony",
     description:
       "Verified Christian matrimony portal connecting families within the Church community.",
   },
@@ -276,7 +276,7 @@ export const FOOTER_NAV_LINKS = [
   { label: "Faith & Worship", href: "/worship" },
   { label: "Dioceses", href: "/locations" },
   { label: "Media", href: "/media" },
-  { label: "Community", href: "/coupled" },
+  { label: "Community", href: "/matrimony" },
   { label: "Give", href: "/giving" },
 ];
 
@@ -297,7 +297,7 @@ export const FOOTER_FAITH_LIFE_LINKS = [
 ];
 
 export const FOOTER_GET_INVOLVED_LINKS = [
-  { label: "Community & Matrimony", href: "/coupled" },
+  { label: "Community & Matrimony", href: "/matrimony" },
   { label: "Find a Church", href: "/locations" },
   { label: "Youth Association", href: "/switch" },
   { label: "Give", href: "/giving" },

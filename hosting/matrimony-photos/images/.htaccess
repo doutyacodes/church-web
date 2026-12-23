@@ -1,0 +1,10 @@
+# No list of all photos, and nothing but photos is ever served or run from here.
+Options -Indexes
+<FilesMatch "^(?![a-f0-9]{32}\.jpg$)">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

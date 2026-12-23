@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import "./globals.css";
 import { PreviewToastProvider } from "@/components/PreviewToastContext";
-import { AuthProvider } from "@/components/AuthContext";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -26,7 +25,7 @@ export default function RootLayout({
     <html lang="en" className={figtree.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-white text-[#404041]">
         <PreviewToastProvider>
-          <AuthProvider>{children}</AuthProvider>
+          {children}
         </PreviewToastProvider>
       </body>
     </html>

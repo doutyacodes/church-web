@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# matrimony photos and test login kept on this computer
+/.data
+# the key of the photo upload script
+/hosting/matrimony-photos/config.php

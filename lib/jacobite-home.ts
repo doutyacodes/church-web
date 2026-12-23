@@ -283,7 +283,7 @@ export const COMMUNITY_PILLARS: CommunityPillar[] = [
     image: "/images/jacobite/gallery-6.jpg",
     imageAlt: "Parish families, sisters, and community gathered together",
     ctaLabel: "Open Qoupleed Matrimony",
-    ctaHref: "/coupled",
+    ctaHref: "/matrimony",
   },
   {
     id: "mjssa",

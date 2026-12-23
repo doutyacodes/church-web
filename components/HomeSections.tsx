@@ -502,7 +502,7 @@ export function HomeSections() {
             </div>
             <div className="shrink-0">
               <Link
-                href="/register"
+                href="/matrimony/register"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white hover:bg-[#f2ede4] text-[#181716] text-[14px] font-bold transition-colors"
               >
                 Join Our Community

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1798014593008,
+      "tag": "0000_matrimony",
+      "breakpoints": true
+    }
+  ]
+}

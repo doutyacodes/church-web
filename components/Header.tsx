@@ -9,26 +9,21 @@ import {
   PRIMARY_NAV_ITEMS,
   WAYS_TO_CONNECT_ITEMS,
 } from "@/lib/homepage";
-import { UserAvatarSvg } from "./Icons";
 import { usePreviewToast } from "./PreviewToastContext";
-import { useAuth } from "./AuthContext";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const { notify } = usePreviewToast();
-  const { user, unreadNotifications, logout } = useAuth();
 
   useEffect(() => {
-    if (!menuOpen && !profileMenuOpen) return;
+    if (!menuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        setProfileMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
@@ -39,7 +34,6 @@ export function Header() {
         !headerRef.current.contains(event.target as Node)
       ) {
         setMenuOpen(false);
-        setProfileMenuOpen(false);
       }
     };
 
@@ -49,7 +43,7 @@ export function Header() {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [menuOpen, profileMenuOpen]);
+  }, [menuOpen]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -135,117 +129,13 @@ export function Header() {
 
           {/* Right: Sign In / Account + Divider + Menu Trigger */}
           <ul className="flex items-center list-none m-0 p-0 shrink-0 gap-4 sm:gap-5">
-            <li className="relative">
-              {user ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setProfileMenuOpen((prev) => !prev);
-                    }}
-                    aria-expanded={profileMenuOpen}
-                    aria-haspopup="menu"
-                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#181716] hover:text-[#7d1422] transition-colors cursor-pointer whitespace-nowrap min-h-[36px]"
-                  >
-                    {user.avatarUrl ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={user.avatarUrl}
-                        alt=""
-                        className="w-7 h-7 rounded-full object-cover border border-[#e3ded6]"
-                      />
-                    ) : (
-                      <UserAvatarSvg className="w-6 h-6 shrink-0" />
-                    )}
-                    <span className="hidden sm:inline max-w-[110px] truncate">
-                      {user.name.split(" ")[0]}
-                    </span>
-                    {unreadNotifications > 0 && (
-                      <span
-                        className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#7d1422] text-white text-[10px] font-bold"
-                        aria-label={`${unreadNotifications} unread notifications`}
-                      >
-                        {unreadNotifications}
-                      </span>
-                    )}
-                  </button>
-
-                  {profileMenuOpen && (
-                    <div
-                      role="menu"
-                      aria-label="Account navigation"
-                      className="absolute right-0 top-[calc(100%+12px)] w-64 bg-white border border-[#e5dfd5] rounded-lg shadow-[0_12px_32px_rgba(0,0,0,0.12)] py-2 z-[120]"
-                    >
-                      <div className="px-4 py-2.5 border-b border-[#ece8e1]">
-                        <p className="text-[14px] font-bold text-[#181716] truncate">
-                          {user.name}
-                        </p>
-                        <p className="text-[12px] text-[#6a655e] truncate">
-                          {user.email}
-                        </p>
-                      </div>
-                      <Link
-                        href="/coupled"
-                        role="menuitem"
-                        onClick={() => setProfileMenuOpen(false)}
-                        className="block px-4 py-2.5 text-[14px] font-semibold text-[#181716] hover:bg-[#f8f6f2] hover:text-[#7d1422] transition-colors"
-                      >
-                        Qoupleed Matrimony
-                      </Link>
-                      <Link
-                        href="/coupled/dashboard"
-                        role="menuitem"
-                        onClick={() => setProfileMenuOpen(false)}
-                        className="flex items-center justify-between px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2] transition-colors"
-                      >
-                        <span>My Dashboard</span>
-                        {unreadNotifications > 0 && (
-                          <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#7d1422] text-white">
-                            {unreadNotifications}
-                          </span>
-                        )}
-                      </Link>
-                      <Link
-                        href="/coupled/messages"
-                        role="menuitem"
-                        onClick={() => setProfileMenuOpen(false)}
-                        className="block px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2] transition-colors"
-                      >
-                        Messages
-                      </Link>
-                      {user.role === "admin" && (
-                        <Link
-                          href="/coupled/admin"
-                          role="menuitem"
-                          onClick={() => setProfileMenuOpen(false)}
-                          className="block px-4 py-2.5 text-[14px] font-semibold text-[#7d1422] hover:bg-[#f8f6f2] border-t border-[#f0ece4] transition-colors"
-                        >
-                          Matrimony Admin
-                        </Link>
-                      )}
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={async () => {
-                          setProfileMenuOpen(false);
-                          await logout();
-                        }}
-                        className="w-full text-left px-4 py-2.5 text-[14px] text-[#6a655e] hover:bg-[#f8f6f2] hover:text-[#181716] border-t border-[#ece8e1] mt-1 cursor-pointer"
-                      >
-                        Sign Out
-                      </button>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <Link
-                  href="/login"
-                  className="text-[14px] font-semibold text-[#3a3835] hover:text-[#7d1422] transition-colors whitespace-nowrap"
-                >
-                  Sign In
-                </Link>
-              )}
+            <li>
+              <Link
+                href="/matrimony/login"
+                className="text-[14px] font-semibold text-[#3a3835] hover:text-[#7d1422] transition-colors whitespace-nowrap"
+              >
+                Sign In
+              </Link>
             </li>
 
             <li aria-hidden="true" className="hidden sm:block h-4 w-px bg-[#dfd8cc]" />
@@ -254,10 +144,7 @@ export function Header() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                onClick={() => {
-                  setProfileMenuOpen(false);
-                  setMenuOpen((prev) => !prev);
-                }}
+                onClick={() => setMenuOpen((prev) => !prev)}
                 aria-expanded={menuOpen}
                 aria-controls="jsc-menu-modal"
                 aria-label={
