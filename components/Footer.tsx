@@ -3,151 +3,215 @@
 import React from "react";
 import Link from "next/link";
 import {
+  FOOTER_FAITH_LIFE_LINKS,
+  FOOTER_GET_INVOLVED_LINKS,
   FOOTER_LEGAL_LINKS,
-  FOOTER_NAV_LINKS,
-  RELATED_CONTENT_LINKS,
+  FOOTER_OUR_CHURCH_LINKS,
 } from "@/lib/homepage";
-import { SocialCircleIcon } from "./Icons";
-import { usePreviewToast } from "./PreviewToastContext";
-
-const SOCIAL_PLATFORMS: {
-  id: "facebook" | "instagram" | "tiktok" | "youtube" | "linkedin";
-  label: string;
-  href: string;
-}[] = [
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/life.church" },
-  { id: "instagram", label: "Instagram", href: "https://instagram.com/life.church" },
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@lifechurch" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/user/LifeChurchtv" },
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/lifechurch/" },
-];
 
 export function Footer() {
-  const { notify } = usePreviewToast();
-
-  const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    label: string,
-    href: string
-  ) => {
-    if (href.startsWith("/") || href.startsWith("http")) {
-      return;
-    }
-    const id = href.replace("#", "");
-    const target = document.getElementById(id);
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: "auto" });
-      return;
-    }
-    e.preventDefault();
-    notify(label, "Preview mode — this footer link will route in the full site.");
-  };
-
   return (
-    <footer className="bg-white w-full text-[#404041] border-t border-[#ececec]">
-      <div className="lc-container py-8">
-        {/* Top Two-Column Wrapper on Desktop, Centered Stack on Mobile */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-center lg:text-left items-start">
-          {/* Left Column: Attendance, Legal, Copyright */}
-          <div className="text-[14px] leading-[1.5] tracking-[-0.13px] space-y-3">
-            <p>
-              Attend{" "}
-              <Link
-                href="/#online"
-                className="text-[#1ba9d5] hover:underline"
-              >
-                Life.Church Online
-              </Link>{" "}
-              or a{" "}
-              <Link
-                href="/locations"
-                className="text-[#1ba9d5] hover:underline"
-              >
-                Life.Church location
-              </Link>
-              .
-            </p>
+    <footer className="bg-white w-full text-[#3a3835] border-t border-[#e5dfd5]">
+      <div className="jsc-container py-12 sm:py-14">
+        {/* Top Church Identity Row */}
+        <div className="pb-8 border-b border-[#ece8e1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/jacobite/jschurch.png"
+              alt="Jacobite Syriac Orthodox Church Emblem"
+              width={46}
+              height={46}
+              loading="lazy"
+              className="w-[46px] h-[46px] object-contain shrink-0"
+            />
+            <div>
+              <p className="text-[15px] font-extrabold uppercase tracking-[0.04em] text-[#181716]">
+                Jacobite Syriac Orthodox Church
+              </p>
+              <p className="text-[14px] text-[#6a655e] mt-0.5">
+                Ancient Faith. Living Tradition.
+              </p>
+            </div>
+          </div>
 
-            <p className="flex flex-wrap justify-center lg:justify-start items-center gap-x-1.5 gap-y-1">
+          <p className="text-[13px] text-[#6a655e]">
+            Under the Holy Apostolic See of Antioch and All the East
+          </p>
+        </div>
+
+        {/* 3 Balanced Navigation Columns */}
+        <div className="py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 border-b border-[#ece8e1]">
+          <div>
+            <h2 className="text-[14px] font-bold text-[#181716] mb-3.5">
+              Our Church
+            </h2>
+            <ul className="space-y-2.5 text-[14px]">
+              {FOOTER_OUR_CHURCH_LINKS.map((item) => {
+                const isExt = item.href.startsWith("http");
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      target={isExt ? "_blank" : undefined}
+                      rel={isExt ? "noopener noreferrer" : undefined}
+                      className="text-[#55524d] hover:text-[#7d1422] transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-[14px] font-bold text-[#181716] mb-3.5">
+              Faith &amp; Life
+            </h2>
+            <ul className="space-y-2.5 text-[14px]">
+              {FOOTER_FAITH_LIFE_LINKS.map((item) => {
+                const isExt = item.href.startsWith("http");
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      target={isExt ? "_blank" : undefined}
+                      rel={isExt ? "noopener noreferrer" : undefined}
+                      className="text-[#55524d] hover:text-[#7d1422] transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-[14px] font-bold text-[#181716] mb-3.5">
+              Get Involved
+            </h2>
+            <ul className="space-y-2.5 text-[14px]">
+              {FOOTER_GET_INVOLVED_LINKS.map((item) => {
+                const isExt = item.href.startsWith("http");
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      target={isExt ? "_blank" : undefined}
+                      rel={isExt ? "noopener noreferrer" : undefined}
+                      className="text-[#55524d] hover:text-[#7d1422] transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Social + Legal Row */}
+        <div className="pt-8 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-5">
+              <a
+                href="https://www.youtube.com/@MalankaraVision1"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Malankara Vision on YouTube"
+                className="text-[#3a3835] hover:text-[#7d1422] transition-colors"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  className="w-5 h-5"
+                >
+                  <rect x="2" y="5" width="20" height="14" rx="4" />
+                  <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/jacobitechurch"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Jacobite Syriac Orthodox Church on Facebook"
+                className="text-[#3a3835] hover:text-[#7d1422] transition-colors"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  className="w-5 h-5"
+                >
+                  <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+              <a
+                href="https://malankaravision.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Malankara Vision"
+                className="text-[#3a3835] hover:text-[#7d1422] transition-colors"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  className="w-5 h-5"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
+
+            <div className="text-[13px] text-[#6a655e] flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a
+                href="mailto:info@jacobiteonline.com"
+                className="hover:text-[#7d1422] transition-colors"
+              >
+                info@jacobiteonline.com
+              </a>
+              <span aria-hidden="true">&middot;</span>
+              <a
+                href="https://wa.me/918606815628"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#7d1422] transition-colors"
+              >
+                WhatsApp Support
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px] text-[#6a655e]">
+            <p>&copy; 2026 Jacobite Syriac Orthodox Church.</p>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {FOOTER_LEGAL_LINKS.map((item, idx) => (
                 <React.Fragment key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
-                    onClick={(e) => handleLinkClick(e, item.label, item.href)}
-                    className="text-[#1ba9d5] hover:underline"
+                    className="hover:text-[#181716] transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                   {idx < FOOTER_LEGAL_LINKS.length - 1 && (
-                    <span aria-hidden="true" className="text-[#404041]">
-                      |
-                    </span>
+                    <span aria-hidden="true">&middot;</span>
                   )}
                 </React.Fragment>
               ))}
             </p>
-
-            <p className="text-[#404041]">
-              © 2026 Life.Church. All rights reserved.
-            </p>
           </div>
-
-          {/* Right Column: Page Nav Links + Social Icons */}
-          <div className="flex flex-col items-center lg:items-end justify-start">
-            <nav
-              aria-label="Footer navigation"
-              className="hidden sm:flex flex-wrap items-center justify-center lg:justify-end gap-x-4 gap-y-2 mb-3"
-            >
-              {FOOTER_NAV_LINKS.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  onClick={(e) => handleLinkClick(e, link.label, link.href)}
-                  className="text-[14px] font-normal text-[#1ba9d5] hover:underline whitespace-nowrap"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="flex items-center justify-center lg:justify-end gap-[14px] pt-[6px]">
-              {SOCIAL_PLATFORMS.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Life.Church on ${social.label}`}
-                >
-                  <SocialCircleIcon platform={social.id} />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Centered Related Content Row */}
-        <div className="mt-6 pt-5 border-t border-[#ececec] pb-2 text-center text-[14px] leading-[1.5] tracking-[-0.13px]">
-          <span className="text-[#404041] mr-3 inline-block">
-            Related Content:
-          </span>
-          <span className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-            {RELATED_CONTENT_LINKS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target={item.href.startsWith("http") ? "_blank" : undefined}
-                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                onClick={(e) => handleLinkClick(e, item.label, item.href)}
-                className="text-[#1ba9d5] hover:underline"
-              >
-                {item.label}
-              </a>
-            ))}
-          </span>
         </div>
       </div>
     </footer>

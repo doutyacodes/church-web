@@ -9,7 +9,7 @@ import {
   PRIMARY_NAV_ITEMS,
   WAYS_TO_CONNECT_ITEMS,
 } from "@/lib/homepage";
-import { LifeChurchLogo, UserAvatarSvg } from "./Icons";
+import { UserAvatarSvg } from "./Icons";
 import { usePreviewToast } from "./PreviewToastContext";
 import { useAuth } from "./AuthContext";
 
@@ -67,67 +67,75 @@ export function Header() {
       return;
     }
     e.preventDefault();
-    notify(
-      item.label,
-      "Preview mode — this subpage will be connected in the next phase."
-    );
+    notify(item.label, "Section preview — dedicated subpage coming next.");
   };
 
   return (
-    <header ref={headerRef} className="relative z-[100] bg-white w-full">
-      <div className="lc-container py-6">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-[100] bg-white/95 backdrop-blur-sm border-b border-[#e6e0d6] w-full"
+    >
+      <div className="jsc-container">
         <nav
           aria-label="Primary"
-          className="flex items-center justify-between h-[33px]"
+          className="flex items-center justify-between gap-6 h-[76px]"
         >
-          {/* Left: Brand Logo + Desktop Nav Links */}
-          <div className="flex items-center min-w-0">
+          {/* Left: Official Patriarchate Emblem + Wordmark + Primary Desktop Nav */}
+          <div className="flex items-center min-w-0 gap-8 xl:gap-10">
             <Link
               href="/"
-              aria-label="Life.Church Home"
-              className="mr-4 lg:mr-6 shrink-0 inline-flex items-center"
+              aria-label="Jacobite Syriac Orthodox Church Home"
+              className="shrink-0 inline-flex items-center gap-3 group"
             >
-              <LifeChurchLogo />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/jacobite/jschurch.png"
+                alt="Jacobite Syriac Orthodox Church Emblem"
+                width={44}
+                height={44}
+                className="w-11 h-11 object-contain shrink-0"
+              />
+              <span className="flex flex-col leading-[1.18]">
+                <span className="text-[14px] font-extrabold tracking-[0.04em] uppercase text-[#181716] group-hover:text-[#7d1422] transition-colors">
+                  Jacobite Syriac
+                </span>
+                <span className="text-[11px] font-semibold tracking-[0.11em] uppercase text-[#6a655e]">
+                  Orthodox Church
+                </span>
+              </span>
             </Link>
 
-            <ul className="hidden lg:flex items-center list-none m-0 p-0">
+            <ul className="hidden lg:flex items-center list-none m-0 p-0 gap-6 xl:gap-7">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const isCurrent =
                   item.href.startsWith("/") &&
                   (pathname === item.href ||
                     (item.href !== "/" && pathname.startsWith(item.href + "/")));
                 return (
-                  <li key={item.id} className="mr-4 last:mr-0 relative shrink-0">
+                  <li key={item.id} className="relative shrink-0">
                     <Link
                       href={item.href}
-                      target={item.href.startsWith("http") ? "_blank" : undefined}
-                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
                       aria-current={isCurrent ? "page" : undefined}
                       onClick={(e) => handleNavClick(e, item)}
-                      className={`inline-block text-[14px] font-semibold uppercase leading-6 transition-colors whitespace-nowrap ${
+                      className={`inline-flex items-center h-[76px] text-[14px] font-semibold tracking-[-0.005em] border-b-2 transition-colors whitespace-nowrap ${
                         isCurrent
-                          ? "text-[#404041] border-b-2 border-[#009ecc]"
-                          : menuOpen
-                            ? "text-[#444444] hover:text-[#0ea9d6]"
-                            : "text-[#9f9fa0] hover:text-[#0ea9d6]"
+                          ? "text-[#7d1422] border-[#7d1422]"
+                          : "text-[#3a3835] border-transparent hover:text-[#7d1422] hover:border-[#7d1422]/40"
                       }`}
                     >
                       {item.label}
                     </Link>
-                    {item.isLive && (
-                      <span className="live-status-pulse absolute left-0 -bottom-[15px] text-[9px] font-semibold uppercase leading-none tracking-normal whitespace-nowrap pointer-events-none select-none">
-                        LIVE NOW
-                      </span>
-                    )}
                   </li>
                 );
               })}
             </ul>
           </div>
 
-          {/* Right: Log In / Profile Dropdown + Menu Toggle */}
-          <ul className="flex items-center list-none m-0 p-0 shrink-0">
-            <li className="mr-5 relative">
+          {/* Right: Sign In / Account + Divider + Menu Trigger */}
+          <ul className="flex items-center list-none m-0 p-0 shrink-0 gap-4 sm:gap-5">
+            <li className="relative">
               {user ? (
                 <>
                   <button
@@ -138,24 +146,24 @@ export function Header() {
                     }}
                     aria-expanded={profileMenuOpen}
                     aria-haspopup="menu"
-                    className="inline-flex items-center gap-2 text-[14px] font-semibold uppercase leading-6 text-[#404041] hover:text-[#b91c1c] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#181716] hover:text-[#7d1422] transition-colors cursor-pointer whitespace-nowrap min-h-[36px]"
                   >
                     {user.avatarUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={user.avatarUrl}
                         alt=""
-                        className="w-7 h-7 rounded-full object-cover border border-[#e5e5e5]"
+                        className="w-7 h-7 rounded-full object-cover border border-[#e3ded6]"
                       />
                     ) : (
                       <UserAvatarSvg className="w-6 h-6 shrink-0" />
                     )}
-                    <span className="hidden sm:inline max-w-[120px] truncate">
+                    <span className="hidden sm:inline max-w-[110px] truncate">
                       {user.name.split(" ")[0]}
                     </span>
                     {unreadNotifications > 0 && (
                       <span
-                        className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#b91c1c] text-white text-[10px] font-bold"
+                        className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#7d1422] text-white text-[10px] font-bold"
                         aria-label={`${unreadNotifications} unread notifications`}
                       >
                         {unreadNotifications}
@@ -166,47 +174,34 @@ export function Header() {
                   {profileMenuOpen && (
                     <div
                       role="menu"
-                      aria-label="Account menu"
-                      className="absolute right-0 top-[calc(100%+14px)] w-64 bg-white border border-[#e5e5e5] rounded-lg shadow-[0_12px_32px_rgba(0,0,0,0.12)] py-2 z-[120]"
+                      aria-label="Account navigation"
+                      className="absolute right-0 top-[calc(100%+12px)] w-64 bg-white border border-[#e5dfd5] rounded-lg shadow-[0_12px_32px_rgba(0,0,0,0.12)] py-2 z-[120]"
                     >
-                      <div className="px-4 py-2.5 border-b border-[#ececec]">
-                        <p className="text-[14px] font-bold text-[#191a18] truncate">
+                      <div className="px-4 py-2.5 border-b border-[#ece8e1]">
+                        <p className="text-[14px] font-bold text-[#181716] truncate">
                           {user.name}
                         </p>
-                        <p className="text-[12px] text-[#777779] truncate">
+                        <p className="text-[12px] text-[#6a655e] truncate">
                           {user.email}
                         </p>
-                        {user.role === "admin" && (
-                          <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-[#fef2f2] text-[#b91c1c] border border-[#fecaca]">
-                            Admin
-                          </span>
-                        )}
                       </div>
                       <Link
                         href="/coupled"
                         role="menuitem"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="block px-4 py-2.5 text-[14px] font-semibold text-[#191a18] hover:bg-[#fef2f2] hover:text-[#b91c1c] transition-colors"
+                        className="block px-4 py-2.5 text-[14px] font-semibold text-[#181716] hover:bg-[#f8f6f2] hover:text-[#7d1422] transition-colors"
                       >
-                        Qoupled Home
-                      </Link>
-                      <Link
-                        href="/coupled/browse"
-                        role="menuitem"
-                        onClick={() => setProfileMenuOpen(false)}
-                        className="block px-4 py-2.5 text-[14px] text-[#404041] hover:bg-[#f7f7f7] transition-colors"
-                      >
-                        Browse Matrimony Profiles
+                        Qoupleed Matrimony
                       </Link>
                       <Link
                         href="/coupled/dashboard"
                         role="menuitem"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="flex items-center justify-between px-4 py-2.5 text-[14px] text-[#404041] hover:bg-[#f7f7f7] transition-colors"
+                        className="flex items-center justify-between px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2] transition-colors"
                       >
                         <span>My Dashboard</span>
                         {unreadNotifications > 0 && (
-                          <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#b91c1c] text-white">
+                          <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#7d1422] text-white">
                             {unreadNotifications}
                           </span>
                         )}
@@ -215,7 +210,7 @@ export function Header() {
                         href="/coupled/messages"
                         role="menuitem"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="block px-4 py-2.5 text-[14px] text-[#404041] hover:bg-[#f7f7f7] transition-colors"
+                        className="block px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2] transition-colors"
                       >
                         Messages
                       </Link>
@@ -224,9 +219,9 @@ export function Header() {
                           href="/coupled/admin"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className="block px-4 py-2.5 text-[14px] font-semibold text-[#b91c1c] hover:bg-[#fef2f2] transition-colors border-t border-[#f0f0f0]"
+                          className="block px-4 py-2.5 text-[14px] font-semibold text-[#7d1422] hover:bg-[#f8f6f2] border-t border-[#f0ece4] transition-colors"
                         >
-                          Matrimony Admin Panel
+                          Matrimony Admin
                         </Link>
                       )}
                       <button
@@ -236,7 +231,7 @@ export function Header() {
                           setProfileMenuOpen(false);
                           await logout();
                         }}
-                        className="w-full text-left px-4 py-2.5 text-[14px] text-[#666667] hover:bg-[#f7f7f7] hover:text-[#191a18] border-t border-[#ececec] mt-1 cursor-pointer"
+                        className="w-full text-left px-4 py-2.5 text-[14px] text-[#6a655e] hover:bg-[#f8f6f2] hover:text-[#181716] border-t border-[#ece8e1] mt-1 cursor-pointer"
                       >
                         Sign Out
                       </button>
@@ -246,160 +241,155 @@ export function Header() {
               ) : (
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 text-[14px] font-semibold uppercase leading-6 text-[#404041] hover:text-[#009ecc] transition-colors whitespace-nowrap"
-                  aria-label="Log in to your account"
+                  className="text-[14px] font-semibold text-[#3a3835] hover:text-[#7d1422] transition-colors whitespace-nowrap"
                 >
-                  <UserAvatarSvg className="w-6 h-6 shrink-0" />
-                  <span className="hidden sm:inline">LOG IN</span>
+                  Sign In
                 </Link>
               )}
             </li>
+
+            <li aria-hidden="true" className="hidden sm:block h-4 w-px bg-[#dfd8cc]" />
+
             <li>
               <button
                 ref={menuButtonRef}
                 type="button"
-                onClick={() => setMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  setProfileMenuOpen(false);
+                  setMenuOpen((prev) => !prev);
+                }}
                 aria-expanded={menuOpen}
-                aria-controls="lc-menu-modal"
-                aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-                className={`inline-flex items-center gap-2 text-[14px] font-semibold uppercase leading-6 transition-colors cursor-pointer whitespace-nowrap ${
+                aria-controls="jsc-menu-modal"
+                aria-label={
+                  menuOpen ? "Close navigation menu" : "Open navigation menu"
+                }
+                className={`inline-flex items-center gap-2 text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap min-h-[36px] ${
                   menuOpen
-                    ? "text-[#009ecc]"
-                    : "text-[#404041] hover:text-[#009ecc]"
+                    ? "text-[#7d1422]"
+                    : "text-[#181716] hover:text-[#7d1422]"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className="relative w-[15px] h-[10px] inline-block shrink-0"
+                  className="relative w-[18px] h-[10px] inline-block shrink-0"
                 >
                   <span
-                    className={`absolute left-0 top-0 h-[2px] w-[15px] bg-[#444] transition-transform duration-200 ${
-                      menuOpen ? "translate-y-[4px] rotate-45 bg-[#009ecc]" : ""
+                    className={`absolute left-0 top-0 h-[1.5px] w-[18px] bg-current transition-transform duration-200 ${
+                      menuOpen ? "translate-y-[4px] rotate-45" : ""
                     }`}
                   />
                   <span
-                    className={`absolute left-0 top-[4px] h-[2px] w-[15px] bg-[#444] transition-opacity duration-200 ${
-                      menuOpen ? "opacity-0" : "opacity-100"
-                    }`}
-                  />
-                  <span
-                    className={`absolute left-0 top-[8px] h-[2px] w-[15px] bg-[#444] transition-transform duration-200 ${
-                      menuOpen ? "-translate-y-[4px] -rotate-45 bg-[#009ecc]" : ""
+                    className={`absolute left-0 top-[7px] h-[1.5px] w-[18px] bg-current transition-transform duration-200 ${
+                      menuOpen ? "-translate-y-[3px] -rotate-45" : ""
                     }`}
                   />
                 </span>
-                <span className="hidden sm:inline">MENU</span>
+                <span className="sr-only sm:not-sr-only text-[13px] uppercase tracking-wider">
+                  {menuOpen ? "Close" : "Menu"}
+                </span>
               </button>
             </li>
           </ul>
         </nav>
       </div>
 
-      {/* Expandable Full-Width MENU Drawer */}
+      {/* Expandable Full-Width Site Directory Drawer */}
       <section
-          id="lc-menu-modal"
-          aria-label="Site navigation menu"
-          inert={!menuOpen}
-          aria-hidden={!menuOpen}
-          className={`absolute left-0 right-0 top-full z-[9999] bg-white/[0.97] shadow-[0px_6px_9px_rgba(0,0,0,0.1)] max-h-[calc(100dvh-81px)] overflow-y-auto overscroll-contain transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
-            menuOpen
-              ? "opacity-100 translate-y-0 visible"
-              : "opacity-0 -translate-y-1.5 invisible pointer-events-none"
-          }`}
-        >
-          <div className="max-w-[1000px] mx-auto px-0 py-2 sm:py-0">
-            {/* Mobile/Tablet Primary Links (<1024px) */}
-            <div className="lg:hidden mb-4">
-              <ul className="list-none m-0 p-0">
-                {PRIMARY_NAV_ITEMS.map((item) => {
-                  const isCurrent =
-                    item.href.startsWith("/") &&
+        id="jsc-menu-modal"
+        aria-label="Site navigation directory"
+        inert={!menuOpen}
+        aria-hidden={!menuOpen}
+        className={`absolute left-0 right-0 top-full z-[9999] bg-white border-b border-[#e5dfd5] shadow-[0_14px_30px_rgba(24,23,22,0.12)] max-h-[calc(100dvh-77px)] overflow-y-auto overscroll-contain transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
+          menuOpen
+            ? "opacity-100 translate-y-0 visible"
+            : "opacity-0 -translate-y-1.5 invisible pointer-events-none"
+        }`}
+      >
+        <div className="jsc-container py-6 space-y-8">
+          {/* Mobile/Tablet Primary Links (<1024px) */}
+          <div className="lg:hidden border-b border-[#e5dfd5] pb-4">
+            <ul className="list-none m-0 p-0 divide-y divide-[#ece8e1]">
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const isCurrent =
+                  item.href.startsWith("/") &&
                   (pathname === item.href ||
                     (item.href !== "/" && pathname.startsWith(item.href + "/")));
-                  return (
-                    <li key={item.id} className="border-b border-[#dddddd]">
-                      <Link
-                        href={item.href}
-                        target={item.href.startsWith("http") ? "_blank" : undefined}
- rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
- aria-current={isCurrent ? "page" : undefined}
-                        onClick={(e) => handleNavClick(e, item)}
-                        className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 hover:bg-[#e7faff] transition-colors group"
-                      >
-                        <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-bold text-[#009ecc] leading-[25.6px] group-hover:text-[#008bb2]">
-                          {item.label}
-                        </span>
-                        <span className="sm:w-[74%] text-[16px] font-light text-[#444444] leading-[25.6px] mt-1 sm:mt-0">
-                          {item.description}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {/* Block 1: Ways to Connect */}
-            <div className="pb-4 sm:py-4 sm:mb-8 sm:border-b sm:border-[#ddd]">
-              <h2 className="text-[22px] sm:text-[24px] font-bold leading-[1.6] text-black px-4 mb-2">
-                Ways to Connect
-              </h2>
-              <ul className="list-none m-0 p-0">
-                {WAYS_TO_CONNECT_ITEMS.map((item) => (
-                  <li
-                    key={item.id}
-                    className="border-b border-[#dddddd] sm:border-b-0"
-                  >
-                    <a
+                return (
+                  <li key={item.id}>
+                    <Link
                       href={item.href}
-                      target={item.href.startsWith("http") ? "_blank" : undefined}
- rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
- onClick={(e) => handleNavClick(e, item)}
-                      className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 sm:py-[12.8px] hover:bg-[#e7faff] sm:rounded transition-colors group"
+                      aria-current={isCurrent ? "page" : undefined}
+                      onClick={(e) => handleNavClick(e, item)}
+                      className="flex flex-col py-3 px-2 rounded hover:bg-[#f8f6f2] transition-colors"
                     >
-                      <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-bold text-[#009ecc] leading-[25.6px] group-hover:text-[#008bb2]">
+                      <span className="text-[16px] font-bold text-[#7d1422]">
                         {item.label}
                       </span>
-                      <span className="sm:w-[74%] text-[16px] font-light text-[#444444] leading-[25.6px] mt-1 sm:mt-0">
+                      <span className="text-[14px] text-[#55524d] mt-0.5">
                         {item.description}
                       </span>
-                    </a>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Organizations & Community */}
+            <div>
+              <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#6a655e] px-2 mb-3">
+                Ministries &amp; Community
+              </h2>
+              <ul className="list-none m-0 p-0 space-y-1">
+                {WAYS_TO_CONNECT_ITEMS.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item)}
+                      className="block p-3 rounded-lg hover:bg-[#f8f6f2] transition-colors group"
+                    >
+                      <span className="block text-[15px] font-bold text-[#181716] group-hover:text-[#7d1422]">
+                        {item.label}
+                      </span>
+                      <span className="block text-[13.5px] text-[#55524d] mt-0.5 leading-snug">
+                        {item.description}
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Block 2: About Us */}
-            <div className="pt-2 pb-6 sm:py-4 sm:mb-8">
-              <h2 className="text-[22px] sm:text-[24px] font-bold leading-[1.6] text-black px-4 mb-2">
-                About Us
+            {/* Church Heritage & Portals */}
+            <div>
+              <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#6a655e] px-2 mb-3">
+                Church &amp; Resources
               </h2>
-              <ul className="list-none m-0 p-0">
+              <ul className="list-none m-0 p-0 space-y-1">
                 {ABOUT_US_ITEMS.map((item) => (
-                  <li
-                    key={item.id}
-                    className="border-b border-[#dddddd] sm:border-b-0 last:border-b-0"
-                  >
-                    <a
+                  <li key={item.id}>
+                    <Link
                       href={item.href}
-                      target={item.href.startsWith("http") ? "_blank" : undefined}
- rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
- onClick={(e) => handleNavClick(e, item)}
-                      className="flex flex-col sm:flex-row sm:items-baseline px-4 py-3 sm:py-[12.8px] hover:bg-[#e7faff] sm:rounded transition-colors group"
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      onClick={(e) => handleNavClick(e, item)}
+                      className="block p-3 rounded-lg hover:bg-[#f8f6f2] transition-colors group"
                     >
-                      <span className="sm:w-[22%] sm:mr-[4%] shrink-0 text-[16px] font-bold text-[#009ecc] leading-[25.6px] group-hover:text-[#008bb2]">
+                      <span className="block text-[15px] font-bold text-[#181716] group-hover:text-[#7d1422]">
                         {item.label}
                       </span>
-                      <span className="sm:w-[74%] text-[16px] font-light text-[#444444] leading-[25.6px] mt-1 sm:mt-0">
+                      <span className="block text-[13.5px] text-[#55524d] mt-0.5 leading-snug">
                         {item.description}
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
     </header>
   );
 }

@@ -12,9 +12,9 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "You’re Welcome Here | Life.Church",
+  title: "Jacobite Syriac Orthodox Church | Ancient Faith. Living Tradition.",
   description:
-    "God created you on purpose for a purpose. At Life.Church, we want to help you become the person He created you to be.",
+    "Under the Holy Apostolic See of Antioch and All the East. Rooted in the faith planted in India by St. Thomas the Apostle in AD 52.",
 };
 
 export default function RootLayout({
