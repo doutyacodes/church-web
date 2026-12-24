@@ -52,9 +52,9 @@ export const PRIMARY_NAV_ITEMS: NavLinkItem[] = [
   {
     id: "interactive",
     label: "Interactive",
-    href: "#",
-    description: "Interactive features coming soon.",
-    disabled: true,
+    href: "/interactive",
+    description:
+      "Church activities, pilgrimages, and Kids & Youth challenges with quizzes, location check-ins, step counters, and photo missions.",
   },
 ];
 

@@ -1,0 +1,5 @@
+{
+  "dialect": "mysql",
+  "schema": "./lib/interactive/server/schema.ts",
+  "out": "./drizzle-interactive"
+}

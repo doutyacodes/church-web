@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Figtree } from "next/font/google";
 import "./globals.css";
 import { PreviewToastProvider } from "@/components/PreviewToastContext";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -25,6 +27,9 @@ export default function RootLayout({
     <html lang="en" className={figtree.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-white text-[#404041]">
         <PreviewToastProvider>
+          <Suspense fallback={null}>
+            <ScrollToTop />
+          </Suspense>
           {children}
         </PreviewToastProvider>
       </body>
