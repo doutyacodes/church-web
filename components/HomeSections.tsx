@@ -250,7 +250,7 @@ export function HomeSections() {
               </p>
             </div>
             <div className="flex flex-wrap gap-6 text-[14.5px] font-bold shrink-0">
-              <Link href="/who-we-are" className="text-[#7d1422] hover:underline">
+              <Link href="/organization#timeline-option-1" className="text-[#7d1422] hover:underline">
                 Explore History
               </Link>
               <a
@@ -303,7 +303,7 @@ export function HomeSections() {
                 </p>
                 <div className="pt-2">
                   <Link
-                    href="/who-we-are"
+                    href="/organization#timeline-option-1"
                     className="text-[14px] font-bold text-[#7d1422] hover:underline"
                   >
                     Read the full historical record
@@ -348,7 +348,7 @@ export function HomeSections() {
                 Browse Churches
               </Link>
               <Link
-                href="/who-we-are#dioceses"
+                href="/organization#governance-hub"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-[#181716] text-[#181716] hover:bg-[#181716] hover:text-white text-[14px] font-bold transition-colors"
               >
                 Explore All Dioceses
@@ -502,10 +502,10 @@ export function HomeSections() {
             </div>
             <div className="shrink-0">
               <Link
-                href="/matrimony/register"
+                href="/community"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white hover:bg-[#f2ede4] text-[#181716] text-[14px] font-bold transition-colors"
               >
-                Join Our Community
+                Explore Community
               </Link>
             </div>
           </div>
@@ -613,14 +613,8 @@ export function HomeSections() {
                 Through Vanitha Samajam (&ldquo;Faith in Action through Love and Service&rdquo;), parish charity programs, and Youth Association service wings, our communities support the sick, the elderly, and families across dioceses.
               </p>
               <div className="flex flex-wrap gap-6 text-[14.5px] font-bold pt-1">
-                <Link href="/serving" className="text-[#7d1422] hover:underline">
+                <Link href="/community#samajam" className="text-[#7d1422] hover:underline">
                   Discover Our Initiatives
-                </Link>
-                <Link
-                  href="/giving"
-                  className="text-[#181716] hover:text-[#7d1422]"
-                >
-                  Support Our Mission
                 </Link>
               </div>
             </div>
@@ -666,7 +660,7 @@ export function HomeSections() {
               </p>
             </div>
             <div className="flex flex-wrap gap-6 text-[14px] font-bold shrink-0">
-              <Link href="/who-we-are" className="text-[#7d1422] hover:underline">
+              <Link href="/organization#governance-hub" className="text-[#7d1422] hover:underline">
                 Holy Episcopal Synod
               </Link>
               <Link href="/churches" className="text-[#181716] hover:text-[#7d1422]">

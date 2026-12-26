@@ -104,11 +104,48 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const admin = await getSessionUser("admin");
   if (!admin) return NextResponse.json({ error: "Admin login required." }, { status: 401 });
-  const body = (await request.json()) as { id?: number; isActive?: boolean };
+  const body = (await request.json()) as {
+    id?: number;
+    isActive?: boolean;
+    title?: string;
+    description?: string;
+    coverImage?: string;
+    type?: "quiz" | "location" | "pedometer" | "photo";
+    ageGroup?: "kids" | "youth" | "all";
+    points?: number;
+    pointsPerQuestion?: number;
+    targetSteps?: number;
+    locationName?: string;
+    latitude?: string;
+    longitude?: string;
+    radiusMeters?: number;
+    requirePhoto?: boolean;
+    photoInstruction?: string;
+    verificationPrompt?: string;
+  };
   if (!body.id) return NextResponse.json({ error: "Missing id." }, { status: 400 });
+
+  const patch: Record<string, unknown> = {};
+  if (typeof body.isActive === "boolean") patch.isActive = body.isActive;
+  if (typeof body.title === "string" && body.title.trim()) patch.title = body.title.trim();
+  if (body.description !== undefined) patch.description = body.description?.trim() || null;
+  if (body.coverImage !== undefined) patch.coverImage = body.coverImage?.trim() || "/images/jacobite/gallery-4.jpg";
+  if (body.type) patch.type = body.type;
+  if (body.ageGroup) patch.ageGroup = body.ageGroup;
+  if (body.points !== undefined) patch.points = Number(body.points) || 20;
+  if (body.pointsPerQuestion !== undefined) patch.pointsPerQuestion = Number(body.pointsPerQuestion) || 5;
+  if (body.targetSteps !== undefined) patch.targetSteps = Number(body.targetSteps) || 500;
+  if (body.locationName !== undefined) patch.locationName = body.locationName?.trim() || null;
+  if (body.latitude !== undefined) patch.latitude = body.latitude?.trim() || null;
+  if (body.longitude !== undefined) patch.longitude = body.longitude?.trim() || null;
+  if (body.radiusMeters !== undefined) patch.radiusMeters = Number(body.radiusMeters) || 150;
+  if (typeof body.requirePhoto === "boolean") patch.requirePhoto = body.requirePhoto;
+  if (body.photoInstruction !== undefined) patch.photoInstruction = body.photoInstruction?.trim() || null;
+  if (body.verificationPrompt !== undefined) patch.verificationPrompt = body.verificationPrompt?.trim() || null;
+
   await interactiveDb()
     .update(interactiveChallenges)
-    .set({ isActive: Boolean(body.isActive) })
+    .set(patch)
     .where(eq(interactiveChallenges.id, body.id));
   return NextResponse.json({ success: true });
 }

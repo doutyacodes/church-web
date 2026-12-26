@@ -88,11 +88,46 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const admin = await getSessionUser("admin");
   if (!admin) return NextResponse.json({ error: "Admin login required." }, { status: 401 });
-  const body = (await request.json()) as { id?: number; isActive?: boolean };
+  const body = (await request.json()) as {
+    id?: number;
+    isActive?: boolean;
+    title?: string;
+    subtitle?: string;
+    description?: string;
+    locationName?: string;
+    eventDateText?: string;
+    priceText?: string;
+    isFree?: boolean;
+    coverImage?: string;
+    hostName?: string;
+    hostTitle?: string;
+    whatToExpect?: string[];
+    registrationNotes?: string;
+    maxParticipants?: number | null;
+  };
   if (!body.id) return NextResponse.json({ error: "Missing id." }, { status: 400 });
+
+  const patch: Record<string, unknown> = {};
+  if (typeof body.isActive === "boolean") patch.isActive = body.isActive;
+  if (typeof body.title === "string" && body.title.trim()) patch.title = body.title.trim();
+  if (body.subtitle !== undefined) patch.subtitle = body.subtitle?.trim() || null;
+  if (body.description !== undefined) patch.description = body.description?.trim() || null;
+  if (body.locationName !== undefined) patch.locationName = body.locationName?.trim() || null;
+  if (body.eventDateText !== undefined) patch.eventDateText = body.eventDateText?.trim() || null;
+  if (typeof body.isFree === "boolean") patch.isFree = body.isFree;
+  if (body.priceText !== undefined) patch.priceText = body.priceText?.trim() || "Free";
+  if (body.coverImage !== undefined) patch.coverImage = body.coverImage?.trim() || "/images/jacobite/gallery-1.jpg";
+  if (body.hostName !== undefined) patch.hostName = body.hostName?.trim() || null;
+  if (body.hostTitle !== undefined) patch.hostTitle = body.hostTitle?.trim() || null;
+  if (Array.isArray(body.whatToExpect)) patch.whatToExpect = body.whatToExpect;
+  if (body.registrationNotes !== undefined) patch.registrationNotes = body.registrationNotes?.trim() || null;
+  if (body.maxParticipants !== undefined) {
+    patch.maxParticipants = body.maxParticipants ? Number(body.maxParticipants) : null;
+  }
+
   await interactiveDb()
     .update(interactiveActivities)
-    .set({ isActive: Boolean(body.isActive) })
+    .set(patch)
     .where(eq(interactiveActivities.id, body.id));
   return NextResponse.json({ success: true });
 }

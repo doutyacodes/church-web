@@ -521,7 +521,7 @@ export const KEY_INSTITUTIONS = [
     location: "Udayagiri (Vettickal), near Mulamthuruthy",
     description:
       "The central theological seminary forming clergy across every diocese in Syriac Orthodox theology, West Syriac liturgy, church history, canon law, and pastoral ministry.",
-    href: "/who-we-are",
+    href: "/organization#timeline-option-1",
     actionLabel: "Explore Church Heritage",
     image: "/images/jacobite/gallery-6.jpg",
   },
@@ -531,7 +531,7 @@ export const KEY_INSTITUTIONS = [
     location: "Across All Dioceses",
     description:
       "Dedicated to the catechetical formation, Syriac liturgy education, and scriptural nurturing of children and young believers across parishes worldwide.",
-    href: "/kids",
+    href: "/community#mjssa",
     actionLabel: "Explore MJSSA",
     image: "/images/jacobite/mjssa-logo.png",
   },
@@ -541,7 +541,7 @@ export const KEY_INSTITUTIONS = [
     location: "Parish, Diocesan & Central Levels",
     description:
       "Engaging young people in liturgical worship, Bible study, leadership, camps, media outreach, and charitable service within Church life.",
-    href: "/switch",
+    href: "/community#youth",
     actionLabel: "Explore Youth Association",
     image: "/images/jacobite/gallery-12.jpg",
   },
@@ -551,7 +551,7 @@ export const KEY_INSTITUTIONS = [
     location: "Diocesan & Parish Units",
     description:
       "The Church's women's fellowship cultivating prayer, family spiritual life, mutual care, and charitable outreach in every diocese.",
-    href: "/serving",
+    href: "/community#samajam",
     actionLabel: "Explore Vanitha Samajam",
     image: "/images/jacobite/gallery-11.jpg",
   },

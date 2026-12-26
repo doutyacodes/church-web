@@ -243,7 +243,7 @@ export const DISCOVER_SIDE_ITEMS = [
     title: "For Young Minds (MJSSA & Youth)",
     description: "Catechism curriculum, camps, and Christian formation for youth.",
     image: "/images/jacobite/gallery-11.jpg",
-    href: "/switch",
+    href: "/community#mjssa",
     external: false,
   },
 ];
@@ -265,7 +265,7 @@ export const COMMUNITY_PILLARS: CommunityPillar[] = [
     image: "/images/jacobite/gallery-11.jpg",
     imageAlt: "Youth and parish faithful greeting Church leadership",
     ctaLabel: "Explore Youth Association",
-    ctaHref: "/switch",
+    ctaHref: "/community#youth",
   },
   {
     id: "matrimony",
@@ -301,7 +301,7 @@ export const COMMUNITY_PILLARS: CommunityPillar[] = [
     image: "/images/jacobite/gallery-5.jpg",
     imageAlt: "Multi-generational parish congregation inside the sanctuary",
     ctaLabel: "Explore MJSSA",
-    ctaHref: "/kids",
+    ctaHref: "/community#mjssa",
   },
   {
     id: "vocations",
@@ -318,8 +318,8 @@ export const COMMUNITY_PILLARS: CommunityPillar[] = [
     ],
     image: "/images/jacobite/patriarchate-3.jpg",
     imageAlt: "Clergy and leaders gathered in pastoral dialogue",
-    ctaLabel: "Discover Ministries & Roles",
-    ctaHref: "/serving",
+    ctaLabel: "Explore Vanitha Samajam",
+    ctaHref: "/community#samajam",
   },
 ];
 

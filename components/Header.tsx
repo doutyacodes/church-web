@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ABOUT_US_ITEMS,
   NavLinkItem,
@@ -11,19 +11,49 @@ import {
 } from "@/lib/homepage";
 import { usePreviewToast } from "./PreviewToastContext";
 
+interface MatrimonyNavAccount {
+  name: string;
+  email: string;
+  role: "individual" | "parent" | "admin";
+}
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [matrimonyAccount, setMatrimonyAccount] =
+    useState<MatrimonyNavAccount | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
   const { notify } = usePreviewToast();
 
   useEffect(() => {
-    if (!menuOpen) return;
+    let active = true;
+    void (async () => {
+      try {
+        const res = await fetch("/api/matrimony/session", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          account: MatrimonyNavAccount | null;
+        };
+        if (active) setMatrimonyAccount(data.account ?? null);
+      } catch {
+        // Leave default Sign In state if offline
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen && !accountMenuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        setAccountMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
@@ -34,6 +64,7 @@ export function Header() {
         !headerRef.current.contains(event.target as Node)
       ) {
         setMenuOpen(false);
+        setAccountMenuOpen(false);
       }
     };
 
@@ -43,7 +74,14 @@ export function Header() {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [menuOpen]);
+  }, [menuOpen, accountMenuOpen]);
+
+  async function handleMatrimonySignOut() {
+    setAccountMenuOpen(false);
+    await fetch("/api/matrimony/logout", { method: "POST" });
+    setMatrimonyAccount(null);
+    router.refresh();
+  }
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -139,15 +177,128 @@ export function Header() {
             </ul>
           </div>
 
-          {/* Right: Sign In + Divider + Menu Trigger */}
+          {/* Right: Sign In / Account + Divider + Menu Trigger */}
           <ul className="flex items-center list-none m-0 p-0 shrink-0 gap-4 sm:gap-5">
-            <li>
-              <Link
-                href="/matrimony/login"
-                className="text-[14px] font-semibold text-[#3a3835] hover:text-[#7d1422] transition-colors whitespace-nowrap"
-              >
-                Sign In
-              </Link>
+            <li className="relative">
+              {matrimonyAccount ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setAccountMenuOpen((prev) => !prev);
+                    }}
+                    aria-expanded={accountMenuOpen}
+                    aria-haspopup="menu"
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#181716] hover:text-[#7d1422] transition-colors cursor-pointer whitespace-nowrap min-h-[36px]"
+                  >
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#7d1422] text-[12px] font-bold text-white uppercase">
+                      {matrimonyAccount.name.trim().charAt(0) || "A"}
+                    </span>
+                    <span className="hidden sm:inline max-w-[120px] truncate">
+                      {matrimonyAccount.name.trim().split(/\s+/)[0]}
+                    </span>
+                  </button>
+
+                  {accountMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Account navigation"
+                      className="absolute right-0 top-[calc(100%+12px)] w-60 rounded-xl border border-[#e5dfd5] bg-white py-2 shadow-[0_12px_32px_rgba(0,0,0,0.12)] z-[120]"
+                    >
+                      <div className="border-b border-[#ece8e1] px-4 py-2.5">
+                        <p className="truncate text-[14px] font-bold text-[#181716]">
+                          {matrimonyAccount.name}
+                        </p>
+                        <p className="truncate text-[12px] text-[#6a655e]">
+                          {matrimonyAccount.email}
+                        </p>
+                      </div>
+
+                      {matrimonyAccount.role === "admin" ? (
+                        <Link
+                          href="/admin"
+                          role="menuitem"
+                          onClick={() => setAccountMenuOpen(false)}
+                          className="block px-4 py-2.5 text-[14px] font-semibold text-[#7d1422] hover:bg-[#f8f6f2]"
+                        >
+                          Matrimony Admin
+                        </Link>
+                      ) : matrimonyAccount.role === "parent" ? (
+                        <>
+                          <Link
+                            href="/matrimony/parent"
+                            role="menuitem"
+                            onClick={() => setAccountMenuOpen(false)}
+                            className="block px-4 py-2.5 text-[14px] font-semibold text-[#181716] hover:bg-[#f8f6f2] hover:text-[#7d1422]"
+                          >
+                            Parent Dashboard
+                          </Link>
+                          <Link
+                            href="/matrimony/parent/matches"
+                            role="menuitem"
+                            onClick={() => setAccountMenuOpen(false)}
+                            className="block px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2]"
+                          >
+                            Matches
+                          </Link>
+                          <Link
+                            href="/matrimony/parent/shortlist"
+                            role="menuitem"
+                            onClick={() => setAccountMenuOpen(false)}
+                            className="block px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2]"
+                          >
+                            Shortlist
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            href="/matrimony/matches"
+                            role="menuitem"
+                            onClick={() => setAccountMenuOpen(false)}
+                            className="block px-4 py-2.5 text-[14px] font-semibold text-[#181716] hover:bg-[#f8f6f2] hover:text-[#7d1422]"
+                          >
+                            My Matches
+                          </Link>
+                          <Link
+                            href="/matrimony/profile"
+                            role="menuitem"
+                            onClick={() => setAccountMenuOpen(false)}
+                            className="block px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2]"
+                          >
+                            My Profile
+                          </Link>
+                          <Link
+                            href="/matrimony/messages"
+                            role="menuitem"
+                            onClick={() => setAccountMenuOpen(false)}
+                            className="block px-4 py-2.5 text-[14px] text-[#3a3835] hover:bg-[#f8f6f2]"
+                          >
+                            Messages
+                          </Link>
+                        </>
+                      )}
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => void handleMatrimonySignOut()}
+                        className="mt-1 w-full cursor-pointer border-t border-[#ece8e1] px-4 py-2.5 text-left text-[14px] text-[#6a655e] hover:bg-[#f8f6f2] hover:text-[#181716]"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Link
+                  href="/matrimony/login"
+                  className="text-[14px] font-semibold text-[#3a3835] hover:text-[#7d1422] transition-colors whitespace-nowrap"
+                >
+                  Sign In
+                </Link>
+              )}
             </li>
 
             <li aria-hidden="true" className="hidden sm:block h-4 w-px bg-[#dfd8cc]" />
@@ -156,7 +307,10 @@ export function Header() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                onClick={() => setMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  setAccountMenuOpen(false);
+                  setMenuOpen((prev) => !prev);
+                }}
                 aria-expanded={menuOpen}
                 aria-controls="jsc-menu-modal"
                 aria-label={
